@@ -1,0 +1,196 @@
+---
+import {
+	ArrowLeft,
+	ArrowRight,
+	Compass,
+	Eye,
+	GraduationCap,
+	Handshake,
+	ShieldCheck,
+	Sparkles,
+	Users
+} from '@lucide/astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/ui/PageHeader.astro';
+
+const visionStatement =
+	'To facilitate and provide quality education to girls imbibing moral values, fostering leadership and managerial excellence to serve the nation in the 21st century.';
+
+const missionPoints = [
+	{
+		number: '01',
+		icon: GraduationCap,
+		title: 'Holistic Education',
+		text: 'To provide quality education aiming at holistic development of students.'
+	},
+	{
+		number: '02',
+		icon: Users,
+		title: 'Cohesive Leadership',
+		text: 'To develop cohesive leadership at all levels so as to provide a vibrant culture sensitive to the needs of society and nation.'
+	},
+	{
+		number: '03',
+		icon: Sparkles,
+		title: 'Women Empowerment',
+		text: 'To empower girls by enhancing their capabilities and potential through career oriented programs and activities.'
+	},
+	{
+		number: '04',
+		icon: Handshake,
+		title: 'Academic Collaboration',
+		text: 'To collaborate with educational institutions of repute for exchange and expansion of knowledge.'
+	},
+	{
+		number: '05',
+		icon: ShieldCheck,
+		title: 'Safe & Sustainable Campus',
+		text: 'To provide a safe, healthy and sustainable atmosphere to support teaching-learning and research.'
+	}
+];
+---
+
+<BaseLayout
+	title="Vision & Mission | S.S.D.P.C. Girls P.G. College, Roorkee"
+	description="Vision and Mission statements of S.S.D.P.C. Girls P.G. College, Roorkee, Uttarakhand."
+>
+	<PageHeader
+		title="Vision & Mission"
+		eyebrow="Administration • Guiding Principles"
+		subtitle="Our institutional commitment to moral values, leadership, and holistic women's education."
+		breadcrumbs={[
+			{ label: 'Administration', href: '/administration/vision-mission' },
+			{ label: 'Vision & Mission' }
+		]}
+	/>
+
+	<main class="flex-1 w-full py-12 sm:py-16">
+		<div class="max-w-7xl mx-auto px-4 sm:px-6">
+			<!-- ========================================== -->
+			<!-- STAGE 1: CLEAN EDITORIAL VISION CARD       -->
+			<!-- ========================================== -->
+			<section
+				class="vm-reveal mb-14 rounded-2xl bg-pure-white border border-warm-sand border-t-4 border-t-brand-orange shadow-sm px-6 py-8 sm:px-10 sm:py-10"
+				aria-labelledby="vision-heading"
+			>
+				<div class="max-w-4xl mx-auto text-center space-y-5">
+					<div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-warm-ivory border border-warm-sand text-xs font-bold uppercase tracking-widest text-brand-orange">
+						<Eye class="w-4 h-4" />
+						<span id="vision-heading">Our Vision</span>
+					</div>
+
+					<blockquote class="font-display text-2xl sm:text-3xl lg:text-[2rem] text-charcoal leading-relaxed font-normal">
+						&ldquo;{visionStatement}&rdquo;
+					</blockquote>
+
+					<div class="pt-2 flex items-center justify-center gap-3 text-xs text-muted-text">
+						<span class="w-8 h-0.5 bg-brand-orange inline-block rounded-full" aria-hidden="true" />
+						<span>S.S.D.P.C. Girls (P.G.) College, Roorkee</span>
+						<span class="w-8 h-0.5 bg-brand-orange inline-block rounded-full" aria-hidden="true" />
+					</div>
+				</div>
+			</section>
+
+			<!-- ========================================== -->
+			<!-- STAGE 2: 5 MISSION PILLARS (ALIGNED ROWS)  -->
+			<!-- ========================================== -->
+			<section aria-labelledby="mission-heading" class="space-y-8">
+				<div class="vm-reveal flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-warm-sand">
+					<div>
+						<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pure-white border border-warm-sand text-[11px] font-bold uppercase tracking-wider text-charcoal mb-3">
+							<Compass class="w-3.5 h-3.5 text-brand-orange" />
+							<span>Institutional Mission</span>
+						</div>
+						<h2 id="mission-heading" class="font-display text-2xl sm:text-3xl text-charcoal font-normal">
+							Five Pillars of Our <span class="italic text-brand-orange font-normal">Mission</span>
+						</h2>
+					</div>
+					<p class="text-xs sm:text-sm text-muted-text max-w-md">
+						Dedicated to empowering young women through academic excellence, leadership, and a safe learning environment.
+					</p>
+				</div>
+
+				<div class="space-y-4">
+					{
+						missionPoints.map((point) => {
+							const IconComponent = point.icon;
+							return (
+								<article class="vm-reveal group bg-pure-white border border-warm-sand hover:border-brand-orange rounded-2xl p-6 sm:p-7 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col sm:flex-row sm:items-center gap-5">
+									<div class="flex items-center gap-4 shrink-0">
+										<span class="w-11 h-11 rounded-full bg-brand-orange text-charcoal font-display text-lg font-bold flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform">
+											{point.number}
+										</span>
+										<div class="w-11 h-11 rounded-xl bg-warm-ivory border border-warm-sand text-brand-orange flex items-center justify-center">
+											<IconComponent class="w-5 h-5" />
+										</div>
+									</div>
+
+									<div class="flex-1 min-w-0">
+										<h3 class="font-display text-lg sm:text-xl text-charcoal group-hover:text-brand-orange transition-colors mb-1">
+											{point.title}
+										</h3>
+										<p class="text-sm sm:text-base text-body-text leading-relaxed">
+											{point.text}
+										</p>
+									</div>
+								</article>
+							);
+						})
+					}
+				</div>
+			</section>
+
+			<!-- Bottom Navigation -->
+			<nav
+				aria-label="Administration Pages"
+				class="mt-14 pt-8 border-t border-warm-sand flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4"
+			>
+				<a
+					href="/"
+					class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-pure-white border border-warm-sand hover:border-brand-orange text-sm font-bold text-charcoal hover:text-brand-orange transition-all"
+				>
+					<ArrowLeft class="w-4 h-4" />
+					<span>Back to Home</span>
+				</a>
+
+				<a
+					href="/administration/organogram"
+					class="inline-flex items-center justify-between sm:justify-end gap-2 px-5 py-3 rounded-xl bg-charcoal hover:bg-brand-orange text-pure-white hover:text-charcoal text-sm font-bold transition-all shadow-sm"
+				>
+					<span>Next: Organogram</span>
+					<ArrowRight class="w-4 h-4" />
+				</a>
+			</nav>
+		</div>
+	</main>
+</BaseLayout>
+
+<script>
+	import { gsap } from 'gsap';
+	import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+	if (typeof window !== 'undefined') {
+		gsap.registerPlugin(ScrollTrigger);
+
+		const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		if (!prefersReducedMotion) {
+			gsap.utils.toArray<HTMLElement>('.vm-reveal').forEach((el) => {
+				gsap.fromTo(
+					el,
+					{ y: 18 },
+					{
+						scrollTrigger: {
+							trigger: el,
+							start: 'top 90%',
+							toggleActions: 'play none none none'
+						},
+						y: 0,
+						duration: 0.6,
+						ease: 'power2.out',
+						clearProps: 'transform'
+					}
+				);
+			});
+		}
+	}
+</script>

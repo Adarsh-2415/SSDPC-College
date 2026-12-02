@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/ui/PageHeader.astro';
+import FacultyDirectory from '../../components/sections/FacultyDirectory.astro';
+import { graduateArtsFacultyList, graduateScienceFacultyList } from '../../data/faculty';
+---
+
+<BaseLayout
+	title="Faculty List (Graduate Course) | S.S.D.P.C. Girls P.G. College, Roorkee"
+	description="Faculty List 2022-23 for Arts Faculty and Science Faculty (S.F.S.) at S.S.D.P.C. Girls P.G. College, Roorkee."
+>
+	<PageHeader
+		title="Faculty List (Graduate Course)"
+		eyebrow="People • Faculty List 2022–23"
+		subtitle="Dedicated teaching faculty across Arts Faculty and Science Faculty (S.F.S.)."
+		breadcrumbs={[
+			{ label: 'People', href: '/people/faculty-post-graduate-sfs' },
+			{ label: 'Faculty List (Graduate Course)' }
+		]}
+	/>
+
+	<FacultyDirectory
+		enableFilterTabs={true}
+		sections={[
+			{
+				title: 'Arts Faculty',
+				badge: 'Graduate Course',
+				members: graduateArtsFacultyList
+			},
+			{
+				title: 'Science Faculty (S.F.S.)',
+				badge: 'Graduate Course',
+				members: graduateScienceFacultyList
+			}
+		]}
+		prevLink={{ label: 'Back to Faculty, Post Graduate (S.F.S.)', href: '/people/faculty-post-graduate-sfs' }}
+		nextLink={{ label: 'Next: Non Teaching Staff', href: '/people/non-teaching-staff' }}
+	/>
+</BaseLayout>

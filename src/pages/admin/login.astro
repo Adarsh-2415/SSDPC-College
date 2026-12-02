@@ -1,0 +1,138 @@
+---
+import '../../styles/global.css';
+import { Lock, ShieldCheck } from '@lucide/astro';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta name="robots" content="noindex, nofollow" />
+		<title>Admin Login | S.S.D.P.C. Girls P.G. College</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;500;600;700&display=swap"
+			rel="stylesheet"
+		/>
+	</head>
+	<body class="bg-charcoal text-warm-ivory font-body antialiased min-h-screen flex items-center justify-center p-4">
+		<div class="w-full max-w-md bg-pure-white text-charcoal rounded-2xl border border-warm-sand shadow-2xl overflow-hidden">
+			<div class="h-1.5 w-full bg-brand-orange"></div>
+
+			<div class="p-7 sm:p-9 space-y-6">
+				<div class="text-center space-y-2">
+					<div class="w-12 h-12 rounded-xl bg-charcoal text-brand-orange flex items-center justify-center mx-auto shadow-sm">
+						<ShieldCheck class="w-6 h-6" />
+					</div>
+					<h1 class="font-display text-2xl sm:text-3xl text-charcoal font-normal">
+						College Admin Portal
+					</h1>
+					<p class="text-xs text-muted-text">
+						S.S.D.P.C. Girls (P.G.) College, Roorkee
+					</p>
+				</div>
+
+				<div
+					id="login-error"
+					class="hidden rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold px-4 py-3"
+					role="alert"
+				></div>
+
+				<form id="admin-login-form" class="space-y-4">
+					<div>
+						<label for="email" class="block text-xs font-bold uppercase tracking-wider text-charcoal mb-1.5">
+							Admin Email
+						</label>
+						<input
+							id="email"
+							name="email"
+							type="email"
+							required
+							autocomplete="email"
+							placeholder="admin@ssdpcroorkee.org"
+							class="w-full px-4 py-2.5 rounded-xl bg-warm-ivory/60 border border-warm-sand focus:border-brand-orange focus:bg-pure-white focus:outline-none text-sm text-charcoal"
+						/>
+					</div>
+
+					<div>
+						<label for="password" class="block text-xs font-bold uppercase tracking-wider text-charcoal mb-1.5">
+							Password
+						</label>
+						<input
+							id="password"
+							name="password"
+							type="password"
+							required
+							autocomplete="current-password"
+							placeholder="Enter your password"
+							class="w-full px-4 py-2.5 rounded-xl bg-warm-ivory/60 border border-warm-sand focus:border-brand-orange focus:bg-pure-white focus:outline-none text-sm text-charcoal"
+						/>
+					</div>
+
+					<button
+						id="login-submit-btn"
+						type="submit"
+						class="w-full inline-flex items-center justify-center gap-2 bg-brand-orange hover:bg-brand-orange-hover text-charcoal font-bold text-sm py-3 rounded-xl transition-colors shadow-sm cursor-pointer"
+					>
+						<Lock class="w-4 h-4" />
+						<span>Sign In Securely</span>
+					</button>
+				</form>
+
+				<div class="pt-3 border-t border-warm-sand text-center">
+					<a href="/" class="text-xs font-semibold text-muted-text hover:text-brand-orange transition-colors">
+						&larr; Return to Main Website
+					</a>
+				</div>
+			</div>
+		</div>
+
+		<script>
+			const form = document.getElementById('admin-login-form') as HTMLFormElement | null;
+			const errorEl = document.getElementById('login-error');
+			const submitBtn = document.getElementById('login-submit-btn') as HTMLButtonElement | null;
+
+			form?.addEventListener('submit', async (e) => {
+				e.preventDefault();
+				if (errorEl) {
+					errorEl.classList.add('hidden');
+					errorEl.textContent = '';
+				}
+				if (submitBtn) submitBtn.disabled = true;
+
+				const formData = new FormData(form);
+				const email = String(formData.get('email') || '');
+				const password = String(formData.get('password') || '');
+
+				try {
+					const res = await fetch('/api/admin/login', {
+						method: 'POST',
+						headers: { 'Content-Type': 'application/json' },
+						credentials: 'same-origin',
+						body: JSON.stringify({ email, password })
+					});
+					const data = await res.json();
+
+					if (!res.ok) {
+						if (errorEl) {
+							errorEl.textContent = data.error || 'Login failed.';
+							errorEl.classList.remove('hidden');
+						}
+						if (submitBtn) submitBtn.disabled = false;
+						return;
+					}
+
+					window.location.href = '/admin';
+				} catch {
+					if (errorEl) {
+						errorEl.textContent = 'Network error. Please try again.';
+						errorEl.classList.remove('hidden');
+					}
+					if (submitBtn) submitBtn.disabled = false;
+				}
+			});
+		</script>
+	</body>
+</html>

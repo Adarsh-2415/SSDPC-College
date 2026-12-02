@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LeadershipMessage, { type CredentialItem } from '../../components/sections/LeadershipMessage.astro';
+
+const principalParagraphs = [
+	'Human civilization has evolved over the ages and has acquired its present shape with the learning of knowledge spread of cultural values and motivated efforts for self-expression together with community progress. Education with its conventional and non-conventional forms has been contributing to the development of human resources. It is not only acting as a medium for earning a livelihood but also focusing on all round developments of human beings thus making them aware of the art of living. The female section of society is the first teacher of a child who can very well contribute to achieving the goals of education.',
+	'Thus S.S.D.P.C. Girls P.G. College, Roorkee being aware of the above signs of girls’ education is dedicated to the higher education of girls with faculty of arts with subjects Hindi, English, Political Science, Sanskrit, Sociology, Economics, Drawing & Painting and Postgraduate course in Political science and Drawing & Painting. The latest developments in the higher education scenario of the country were realized from time to time and hence undergraduate courses in the faculty of science are also being offered as BSc (Bio group), BSc (Maths group), and BSc (Computer group).',
+	'College is making all efforts to nurture the academic talent of students in a disciplined environment the institution. Our well-equipped laboratories, library with a collection of the latest books and periodicals together with internet facility, and NSS units are dedicated to the all-round development of students.'
+];
+
+const principalCredentials: CredentialItem[] = [
+	{
+		label: 'Name',
+		value: 'Dr. Anupma Garg'
+	},
+	{
+		label: 'Date of Joining',
+		value: '07/10/1999'
+	},
+	{
+		label: 'Qualification',
+		value: "Ph.D 1993 — Topic: A study of Human Relationship in Tagore's short stories."
+	},
+	{
+		label: 'Teaching Experience',
+		value: 'Undergraduate & Postgraduate',
+		subValues: [
+			'UG: 2 Years and 2 months (in present institution)',
+			'UG: 2 Years and 10 months (Other institution)',
+			'PG: 10 Months (Other institution)'
+		]
+	},
+	{
+		label: 'Number of Publications',
+		value: '04'
+	},
+	{
+		label: 'Seminars & Conferences',
+		value: 'Seminars: 04  |  Conference: 03'
+	}
+];
+---
+
+<BaseLayout
+	title="Message From Principal | S.S.D.P.C. Girls P.G. College, Roorkee"
+	description="Message and academic profile of Dr. Anupma Garg, Principal of S.S.D.P.C. Girls P.G. College, Roorkee."
+>
+	<LeadershipMessage
+		pageTitle="Message From Principal"
+		eyebrow="Academic Leadership"
+		subtitle="Nurturing academic talent, holistic development, and disciplined excellence."
+		breadcrumbs={[
+			{ label: 'About Us', href: '/about/college' },
+			{ label: 'Message From Principal' }
+		]}
+		personName="Dr. Anupma Garg"
+		designation="Principal"
+		photoSrc="/Principle%20Dr.%20Anupma%20Garg.jpeg"
+		photoAlt="Dr. Anupma Garg, Principal, S.S.D.P.C. Girls P.G. College, Roorkee"
+		pullQuote="The female section of society is the first teacher of a child who can very well contribute to achieving the goals of education."
+		paragraphs={principalParagraphs}
+		credentials={principalCredentials}
+		prevLink={{ label: 'Back to Message From President', href: '/about/president-message' }}
+		nextLink={{ label: 'Next: RTI Manual', href: '/about/rti-manual' }}
+	/>
+</BaseLayout>

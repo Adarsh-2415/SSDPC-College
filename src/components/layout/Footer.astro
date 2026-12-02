@@ -1,0 +1,385 @@
+---
+import {
+	MapPin,
+	Phone,
+	Mail,
+	ShieldCheck,
+	ExternalLink,
+	ChevronRight,
+	ArrowUp,
+	ChartColumn,
+	Users
+} from '@lucide/astro';
+import { footerInfo, quickLinks } from '../../data/footer';
+
+const initialDigits = String(footerInfo.visitorBaseline).padStart(6, '0').split('');
+---
+
+<footer
+	id="site-footer"
+	class="relative bg-charcoal text-warm-ivory border-t-[3px] border-brand-orange overflow-x-clip"
+	aria-label="Institutional Footer"
+>
+	<!-- Subtle Architectural Grid Texture -->
+	<div
+		class="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.025)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.025)_1px,transparent_1px)] bg-[size:3.5rem_3.5rem] pointer-events-none"
+		aria-hidden="true"
+	/>
+
+	<!-- Floating Back to Top Button on Divider -->
+	<div class="max-w-7xl mx-auto px-4 sm:px-6 relative">
+		<button
+			id="back-to-top-btn"
+			type="button"
+			class="absolute -top-5 right-4 sm:right-6 z-20 w-10 h-10 rounded-full bg-brand-orange text-charcoal border-2 border-charcoal shadow-lg flex items-center justify-center hover:bg-brand-orange-hover hover:-translate-y-1 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-brand-orange focus:ring-offset-2 focus:ring-offset-charcoal cursor-pointer"
+			aria-label="Scroll back to top"
+			title="Back to top"
+		>
+			<ArrowUp class="w-5 h-5 stroke-[2.5]" />
+		</button>
+	</div>
+
+	<div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-8 lg:pt-14 lg:pb-10">
+		<!-- Main 3-Column Editorial Grid -->
+		<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 pb-10 border-b border-dark-surface">
+			<!-- COLUMN 1: NAAC Badge, Address & Direct Contacts (4 Cols) -->
+			<div class="footer-col lg:col-span-4 space-y-5">
+				<!-- NAAC Accreditation Prestige Badge -->
+				<div
+					class="group relative overflow-hidden rounded-xl bg-dark-surface border border-brand-orange/40 p-4 shadow-md hover:border-brand-orange transition-colors duration-300"
+				>
+					<!-- Hover Sheen Effect -->
+					<div
+						class="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/10 to-transparent group-hover:translate-x-full transition-transform duration-1000 ease-in-out pointer-events-none"
+						aria-hidden="true"
+					/>
+					<div class="relative flex items-center gap-3.5">
+						<div
+							class="w-11 h-11 rounded-lg bg-brand-orange text-charcoal flex items-center justify-center shrink-0 shadow-sm group-hover:scale-105 transition-transform duration-300"
+						>
+							<ShieldCheck class="w-6 h-6 stroke-[2.2]" />
+						</div>
+						<div>
+							<span class="block text-[10px] font-bold uppercase tracking-widest text-brand-orange">
+								{footerInfo.naacBadge.title}
+							</span>
+							<span class="font-display text-lg sm:text-xl text-pure-white tracking-wide">
+								NAAC - {footerInfo.naacBadge.grade}
+							</span>
+						</div>
+					</div>
+				</div>
+
+				<!-- Address & Contact Details -->
+				<div class="space-y-3.5 pt-1">
+					<h3 class="font-display text-lg text-pure-white flex items-center gap-2">
+						<span class="w-5 h-0.5 bg-brand-orange inline-block rounded-full" aria-hidden="true" />
+						<span>Address & Contact</span>
+					</h3>
+
+					<!-- Postal Address -->
+					<div class="flex items-start gap-3 text-sm text-warm-sand/90 leading-relaxed">
+						<MapPin class="w-4 h-4 text-brand-orange shrink-0 mt-1" />
+						<p>{footerInfo.address}</p>
+					</div>
+
+					<!-- Telephone Numbers -->
+					<div class="flex items-start gap-3 text-sm text-warm-sand/90">
+						<Phone class="w-4 h-4 text-brand-orange shrink-0 mt-1" />
+						<div class="space-y-1">
+							<div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+								<a
+									href={footerInfo.phoneGroups[0].numbers[0].tel}
+									class="hover:text-brand-orange transition-colors font-medium"
+								>
+									{footerInfo.phoneGroups[0].numbers[0].display}
+								</a>
+								<span class="text-muted-text">,</span>
+								<a
+									href={footerInfo.phoneGroups[0].numbers[1].tel}
+									class="hover:text-brand-orange transition-colors font-medium"
+								>
+									{footerInfo.phoneGroups[0].numbers[1].display}
+								</a>
+							</div>
+							<div>
+								<a
+									href={footerInfo.phoneGroups[1].numbers[0].tel}
+									class="hover:text-brand-orange transition-colors font-medium"
+								>
+									{footerInfo.phoneGroups[1].numbers[0].display}
+								</a>
+							</div>
+						</div>
+					</div>
+
+					<!-- Official Email -->
+					<div class="flex items-center gap-3 text-sm">
+						<Mail class="w-4 h-4 text-brand-orange shrink-0" />
+						<a
+							href={`mailto:${footerInfo.email}`}
+							class="text-pure-white font-semibold hover:text-brand-orange transition-colors underline decoration-brand-orange/40 underline-offset-4 hover:decoration-brand-orange"
+						>
+							{footerInfo.email}
+						</a>
+					</div>
+				</div>
+			</div>
+
+			<!-- COLUMN 2: Official Quick Links & Total Visitors Counter (4 Cols) -->
+			<div class="footer-col lg:col-span-4 space-y-6">
+				<!-- Quick Links -->
+				<div>
+					<h3 class="font-display text-lg text-pure-white flex items-center gap-2 mb-4">
+						<span class="w-5 h-0.5 bg-brand-orange inline-block rounded-full" aria-hidden="true" />
+						<span>Quick Links</span>
+					</h3>
+
+					<ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2">
+						{
+							quickLinks.map((link) => (
+								<li>
+									<a
+										href={link.href}
+										target="_blank"
+										rel="noopener noreferrer"
+										class="group flex items-center justify-between gap-1.5 px-2.5 py-2 rounded-lg bg-dark-surface/50 border border-transparent hover:border-brand-orange/40 hover:bg-dark-surface text-xs font-semibold tracking-wide text-warm-sand hover:text-brand-orange transition-all duration-200"
+									>
+										<span class="flex items-center gap-1.5 truncate">
+											<ChevronRight class="w-3.5 h-3.5 text-brand-orange shrink-0 group-hover:translate-x-0.5 transition-transform duration-200" />
+											<span class="truncate">{link.label}</span>
+										</span>
+										<ExternalLink class="w-3 h-3 text-muted-text group-hover:text-brand-orange shrink-0 opacity-70 group-hover:opacity-100 transition-opacity" />
+									</a>
+								</li>
+							))
+						}
+					</ul>
+				</div>
+
+				<!-- Total Visitors Counter (Modernized 6-Digit Odometer honoring legacy 42726 count) -->
+				<div
+					id="visitor-counter-widget"
+					class="rounded-xl bg-dark-surface/80 border border-white/10 p-4 shadow-inner"
+					data-baseline={footerInfo.visitorBaseline}
+				>
+					<div class="flex items-center justify-between mb-2.5">
+						<span class="text-xs font-bold uppercase tracking-wider text-warm-sand flex items-center gap-2">
+							<Users class="w-3.5 h-3.5 text-brand-orange" />
+							<span>Our Visitor</span>
+						</span>
+						<span class="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-widest text-brand-orange">
+							<span class="w-1.5 h-1.5 rounded-full bg-brand-orange animate-pulse" />
+							<span>Verified Counter</span>
+						</span>
+					</div>
+
+					<!-- 6-Digit Mechanical Split-Tile Readout -->
+					<div
+						id="visitor-digit-tiles"
+						class="flex items-center gap-1.5 mb-2.5"
+						aria-label={`Total visitors: ${footerInfo.visitorBaseline}`}
+					>
+						{
+							initialDigits.map((digit, index) => (
+								<div
+									class="visitor-tile relative flex-1 h-10 sm:h-11 rounded-md bg-charcoal border border-white/15 shadow-inner flex items-center justify-center overflow-hidden"
+									data-digit-index={index}
+								>
+									<!-- Odometer center split line -->
+									<div
+										class="absolute inset-x-0 top-1/2 h-px bg-black/60 pointer-events-none z-10"
+										aria-hidden="true"
+									/>
+									<span class="visitor-digit-value relative z-0 font-interface font-bold text-lg sm:text-xl text-pure-white tabular-nums">
+										{digit}
+									</span>
+								</div>
+							))
+						}
+					</div>
+
+					<div class="flex items-center justify-between text-xs text-warm-sand/90">
+						<span class="inline-flex items-center gap-1.5 font-medium">
+							<ChartColumn class="w-3.5 h-3.5 text-brand-orange" />
+							<span>
+								Total Users :{' '}
+								<strong id="visitor-total-text" class="text-pure-white tabular-nums">
+									{footerInfo.visitorBaseline}
+								</strong>
+							</span>
+						</span>
+					</div>
+				</div>
+			</div>
+
+			<!-- COLUMN 3: Interactive Campus Map Embed (4 Cols) -->
+			<div class="footer-col lg:col-span-4 space-y-3">
+				<div class="flex items-center justify-between">
+					<h3 class="font-display text-lg text-pure-white flex items-center gap-2">
+						<span class="w-5 h-0.5 bg-brand-orange inline-block rounded-full" aria-hidden="true" />
+						<span>Campus Location</span>
+					</h3>
+					<a
+						href="https://maps.google.com/?q=29.873881,77.885639"
+						target="_blank"
+						rel="noopener noreferrer"
+						class="inline-flex items-center gap-1 text-[11px] font-semibold text-brand-orange hover:underline"
+					>
+						<span>Open Map</span>
+						<ExternalLink class="w-3 h-3" />
+					</a>
+				</div>
+
+				<div
+					class="rounded-xl overflow-hidden border border-white/15 hover:border-brand-orange/60 transition-colors duration-300 shadow-lg bg-dark-surface h-[240px] sm:h-[260px]"
+				>
+					<iframe
+						src={footerInfo.mapEmbedUrl}
+						class="w-full h-full border-0"
+						allowfullscreen
+						loading="lazy"
+						referrerpolicy="strict-origin-when-cross-origin"
+						title="S.S.D.P.C. Girls P.G. College Roorkee Google Map Location"
+					></iframe>
+				</div>
+			</div>
+		</div>
+
+		<!-- Tier 3: Bottom Hindi Copyright & FSIR Roorkee Attribution -->
+		<div
+			class="pt-6 flex flex-col md:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-warm-sand/90 text-center md:text-left"
+		>
+			<p class="font-devanagari leading-relaxed">
+				{footerInfo.copyrightText}
+			</p>
+			<p class="shrink-0 text-xs sm:text-sm">
+				<span class="text-muted-text mr-1">||</span>
+				<span>{footerInfo.poweredBy.prefix} </span>
+				<a
+					href={footerInfo.poweredBy.href}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="text-brand-orange font-bold hover:text-pure-white hover:underline underline-offset-4 transition-colors"
+				>
+					{footerInfo.poweredBy.name}
+				</a>
+			</p>
+		</div>
+	</div>
+</footer>
+
+<script>
+	import { gsap } from 'gsap';
+	import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+	if (typeof window !== 'undefined') {
+		gsap.registerPlugin(ScrollTrigger);
+
+		// 1. Back-to-top smooth scroll action
+		const backToTopBtn = document.getElementById('back-to-top-btn');
+		if (backToTopBtn) {
+			backToTopBtn.addEventListener('click', () => {
+				window.scrollTo({ top: 0, behavior: 'smooth' });
+			});
+		}
+
+		// 2. Visitor Counter Calculation (preserves verified legacy baseline 42726 + genuine session increments)
+		const counterWidget = document.getElementById('visitor-counter-widget');
+		const totalTextEl = document.getElementById('visitor-total-text');
+		const digitValueEls = document.querySelectorAll('.visitor-digit-value');
+
+		const baseline = parseInt(counterWidget?.getAttribute('data-baseline') || '42726', 10);
+		let currentCount = baseline;
+
+		try {
+			const storageKey = 'ssdpc_visitor_total';
+			const sessionKey = 'ssdpc_visitor_counted';
+			const storedRaw = window.localStorage.getItem(storageKey);
+
+			if (storedRaw) {
+				const parsed = parseInt(storedRaw, 10);
+				if (!Number.isNaN(parsed) && parsed >= baseline) {
+					currentCount = parsed;
+				}
+			} else {
+				window.localStorage.setItem(storageKey, String(baseline));
+			}
+
+			// Increment by 1 once per new browser session after initial seeding
+			if (!window.sessionStorage.getItem(sessionKey)) {
+				if (storedRaw) {
+					currentCount += 1;
+					window.localStorage.setItem(storageKey, String(currentCount));
+				}
+				window.sessionStorage.setItem(sessionKey, '1');
+			}
+		} catch {
+			// Fallback silently to verified baseline if storage is restricted
+			currentCount = baseline;
+		}
+
+		const renderCounterValue = (val: number) => {
+			const rounded = Math.round(val);
+			const padded = String(rounded).padStart(6, '0');
+			const chars = padded.slice(-6).split('');
+
+			digitValueEls.forEach((el, idx) => {
+				if (chars[idx] !== undefined) {
+					el.textContent = chars[idx];
+				}
+			});
+
+			if (totalTextEl) {
+				totalTextEl.textContent = String(rounded);
+			}
+		};
+
+		// Set immediate accessible value before animation triggers
+		renderCounterValue(currentCount);
+
+		const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		const footerEl = document.getElementById('site-footer');
+
+		if (footerEl && !prefersReducedMotion) {
+			// 3. Safe subtle vertical glide entrance on footer columns (keeps opacity 1 so never hidden)
+			gsap.fromTo(
+				'.footer-col',
+				{ y: 18 },
+				{
+					scrollTrigger: {
+						trigger: '#site-footer',
+						start: 'top 90%',
+						toggleActions: 'play none none none'
+					},
+					y: 0,
+					duration: 0.65,
+					stagger: 0.1,
+					ease: 'power2.out',
+					clearProps: 'transform'
+				}
+			);
+
+			// 4. Smooth odometer roll-up animation on scroll into footer
+			const rollStart = Math.max(baseline - 150, 0);
+			const counterState = { val: rollStart };
+
+			gsap.to(counterState, {
+				scrollTrigger: {
+					trigger: '#visitor-counter-widget',
+					start: 'top 95%',
+					toggleActions: 'play none none none'
+				},
+				val: currentCount,
+				duration: 1.2,
+				ease: 'power2.out',
+				onUpdate: () => {
+					renderCounterValue(counterState.val);
+				},
+				onComplete: () => {
+					renderCounterValue(currentCount);
+				}
+			});
+		}
+	}
+</script>

@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroSlider from '../components/hero/HeroSlider.astro';
+import NoticeHub from '../components/sections/NoticeHub.astro';
+import AboutOverview from '../components/sections/AboutOverview.astro';
+---
+
+<BaseLayout title="S.S.D.P.C. Girls P.G. College | Roorkee, Uttarakhand">
+	<!-- Panoramic Hero Showcase Slider (Option 3) -->
+	<HeroSlider />
+
+	<!-- Main Content Stage -->
+	<main class="flex-1 w-full">
+		<!-- Live Official Notice Hub (Spotlight & News & Announcements - Directly Below Hero Slider) -->
+		<NoticeHub />
+
+		<!-- About College Section (Stage 1, Stage 2 & Stage 3 Complete) -->
+		<AboutOverview />
+	</main>
+</BaseLayout>

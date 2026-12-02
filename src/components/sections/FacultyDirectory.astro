@@ -1,0 +1,251 @@
+---
+import { ArrowLeft, ArrowRight, GraduationCap, Search, Users } from '@lucide/astro';
+import type { FacultyMember } from '../../data/faculty';
+
+export interface FacultySection {
+	title: string;
+	badge: string;
+	members: FacultyMember[];
+}
+
+export interface Props {
+	sections: FacultySection[];
+	enableFilterTabs?: boolean;
+	prevLink: { label: string; href: string };
+	nextLink: { label: string; href: string };
+}
+
+const { sections, enableFilterTabs = false, prevLink, nextLink } = Astro.props;
+const totalCount = sections.reduce((acc, sec) => acc + sec.members.length, 0);
+
+const getInitials = (name: string) => {
+	const cleaned = name.replace(/^(Dr\.|Mrs\.|Ms\.|Shri)\s+/i, '').trim();
+	const parts = cleaned.split(/\s+/);
+	if (parts.length >= 2) {
+		return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+	}
+	return cleaned.slice(0, 2).toUpperCase();
+};
+---
+
+<main class="flex-1 w-full py-12 sm:py-16">
+	<div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-10">
+		<!-- Search & Filter Controls Bar -->
+		<div class="faculty-reveal bg-pure-white border border-warm-sand rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+			{
+				enableFilterTabs ? (
+					<div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter by Faculty">
+						<button
+							type="button"
+							class="faculty-filter-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-charcoal text-pure-white transition-all cursor-pointer"
+							data-filter="all"
+						>
+							All ({totalCount})
+						</button>
+						{sections.map((sec) => (
+							<button
+								type="button"
+								class="faculty-filter-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-warm-ivory text-charcoal border border-warm-sand hover:border-brand-orange transition-all cursor-pointer"
+								data-filter={sec.title}
+							>
+								{sec.title} ({sec.members.length})
+							</button>
+						))}
+					</div>
+				) : (
+					<div class="inline-flex items-center gap-2.5 text-sm font-semibold text-charcoal">
+						<div class="w-9 h-9 rounded-xl bg-brand-orange/15 border border-brand-orange/35 text-brand-orange flex items-center justify-center">
+							<Users class="w-4 h-4" />
+						</div>
+						<span>Total Faculty Members: <strong>{totalCount}</strong></span>
+					</div>
+				)
+			}
+
+			<!-- Live Search Input -->
+			<div class="relative w-full lg:w-80">
+				<Search class="w-4 h-4 text-muted-text absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+				<input
+					id="faculty-search-input"
+					type="search"
+					placeholder="Search name, subject, or degree..."
+					class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-warm-ivory/60 border border-warm-sand focus:border-brand-orange focus:bg-pure-white focus:outline-none text-sm text-charcoal placeholder:text-muted-text transition-colors"
+				/>
+			</div>
+		</div>
+
+		<!-- Faculty Sections -->
+		<div class="space-y-12">
+			{
+				sections.map((section) => (
+					<section
+						class="faculty-section-block space-y-5"
+						data-section-title={section.title}
+					>
+						<div class="faculty-reveal flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-3 border-b border-warm-sand">
+							<div class="flex items-center gap-3">
+								<span class="w-1.5 h-7 rounded-full bg-brand-orange shrink-0" aria-hidden="true" />
+								<h2 class="font-display text-2xl sm:text-3xl text-charcoal font-normal">
+									{section.title}
+								</h2>
+							</div>
+							<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pure-white border border-warm-sand text-xs font-bold text-brand-orange">
+								<GraduationCap class="w-3.5 h-3.5" />
+								<span>{section.badge} • {section.members.length} Members</span>
+							</span>
+						</div>
+
+						<!-- Responsive Premium Table Card -->
+						<div class="faculty-reveal bg-pure-white border border-warm-sand rounded-2xl shadow-sm overflow-hidden">
+							<div class="overflow-x-auto">
+								<table class="w-full text-left border-collapse min-w-[680px]">
+									<thead>
+										<tr class="bg-charcoal text-pure-white text-[11px] font-bold uppercase tracking-wider border-b-[3px] border-brand-orange">
+											<th class="py-4 px-5 w-20">S.No.</th>
+											<th class="py-4 px-5">Name</th>
+											<th class="py-4 px-5">Designation</th>
+											<th class="py-4 px-5">Qualification</th>
+										</tr>
+									</thead>
+									<tbody class="divide-y divide-warm-sand/80 text-sm">
+										{section.members.map((member) => (
+											<tr
+												class="faculty-row group hover:bg-warm-ivory/60 transition-colors duration-200"
+												data-search={`${member.name} ${member.designation} ${member.qualification}`.toLowerCase()}
+											>
+												<td class="py-4 px-5 font-display text-base font-bold text-brand-orange">
+													{member.sno}.
+												</td>
+												<td class="py-4 px-5">
+													<div class="flex items-center gap-3">
+														<span class="w-8 h-8 rounded-lg bg-warm-ivory border border-warm-sand group-hover:bg-brand-orange group-hover:border-brand-orange group-hover:text-charcoal text-charcoal font-display text-xs font-bold flex items-center justify-center shrink-0 transition-colors">
+															{getInitials(member.name)}
+														</span>
+														<span class="font-semibold text-charcoal group-hover:text-brand-orange transition-colors">
+															{member.name}
+														</span>
+													</div>
+												</td>
+												<td class="py-4 px-5 text-body-text">
+													{member.designation}
+												</td>
+												<td class="py-4 px-5">
+													<span class="inline-block px-3 py-1 rounded-lg bg-warm-ivory border border-warm-sand text-xs font-semibold text-charcoal">
+														{member.qualification}
+													</span>
+												</td>
+											</tr>
+										))}
+									</tbody>
+								</table>
+							</div>
+						</div>
+					</section>
+				))
+			}
+		</div>
+
+		<!-- Bottom Navigation -->
+		<nav
+			aria-label="People Pages"
+			class="pt-8 border-t border-warm-sand flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4"
+		>
+			<a
+				href={prevLink.href}
+				class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-pure-white border border-warm-sand hover:border-brand-orange text-sm font-bold text-charcoal hover:text-brand-orange transition-all"
+			>
+				<ArrowLeft class="w-4 h-4" />
+				<span>{prevLink.label}</span>
+			</a>
+
+			<a
+				href={nextLink.href}
+				class="inline-flex items-center justify-between sm:justify-end gap-2 px-5 py-3 rounded-xl bg-charcoal hover:bg-brand-orange text-pure-white hover:text-charcoal text-sm font-bold transition-all shadow-sm"
+			>
+				<span>{nextLink.label}</span>
+				<ArrowRight class="w-4 h-4" />
+			</a>
+		</nav>
+	</div>
+</main>
+
+<script>
+	import { gsap } from 'gsap';
+	import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+	if (typeof window !== 'undefined') {
+		gsap.registerPlugin(ScrollTrigger);
+
+		const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		if (!prefersReducedMotion) {
+			gsap.utils.toArray<HTMLElement>('.faculty-reveal').forEach((el) => {
+				gsap.fromTo(
+					el,
+					{ y: 16 },
+					{
+						scrollTrigger: {
+							trigger: el,
+							start: 'top 92%',
+							toggleActions: 'play none none none'
+						},
+						y: 0,
+						duration: 0.5,
+						ease: 'power2.out',
+						clearProps: 'transform'
+					}
+				);
+			});
+		}
+
+		// Live Search & Department Tab Filtering
+		const searchInput = document.getElementById('faculty-search-input') as HTMLInputElement | null;
+		const filterBtns = Array.from(document.querySelectorAll('.faculty-filter-btn')) as HTMLButtonElement[];
+		const sectionBlocks = Array.from(document.querySelectorAll('.faculty-section-block')) as HTMLElement[];
+
+		let activeFilter = 'all';
+
+		const applyFilters = () => {
+			const query = (searchInput?.value || '').trim().toLowerCase();
+
+			sectionBlocks.forEach((block) => {
+				const title = block.getAttribute('data-section-title') || '';
+				const matchesTab = activeFilter === 'all' || title === activeFilter;
+
+				if (!matchesTab) {
+					block.style.display = 'none';
+					return;
+				}
+
+				const rows = Array.from(block.querySelectorAll('.faculty-row')) as HTMLElement[];
+				let visibleRows = 0;
+
+				rows.forEach((row) => {
+					const haystack = row.getAttribute('data-search') || '';
+					const match = !query || haystack.includes(query);
+					row.style.display = match ? '' : 'none';
+					if (match) visibleRows++;
+				});
+
+				block.style.display = visibleRows > 0 ? '' : 'none';
+			});
+		};
+
+		searchInput?.addEventListener('input', applyFilters);
+
+		filterBtns.forEach((btn) => {
+			btn.addEventListener('click', () => {
+				activeFilter = btn.getAttribute('data-filter') || 'all';
+				filterBtns.forEach((b) => {
+					if (b === btn) {
+						b.classList.add('bg-charcoal', 'text-pure-white');
+						b.classList.remove('bg-warm-ivory', 'text-charcoal', 'border', 'border-warm-sand');
+					} else {
+						b.classList.remove('bg-charcoal', 'text-pure-white');
+						b.classList.add('bg-warm-ivory', 'text-charcoal', 'border', 'border-warm-sand');
+					}
+				});
+				applyFilters();
+			});
+		});
+	}
+</script>

@@ -1,0 +1,225 @@
+---
+import { ArrowLeft, ArrowRight, Award, BookOpen, Calendar, GraduationCap, Quote } from '@lucide/astro';
+import PageHeader from '../ui/PageHeader.astro';
+
+export interface CredentialItem {
+	label: string;
+	value: string;
+	subValues?: string[];
+}
+
+export interface Props {
+	pageTitle: string;
+	eyebrow: string;
+	subtitle: string;
+	breadcrumbs: { label: string; href?: string }[];
+	personName: string;
+	designation: string;
+	photoSrc: string;
+	photoAlt: string;
+	pullQuote: string;
+	paragraphs: string[];
+	credentials?: CredentialItem[];
+	prevLink: { label: string; href: string };
+	nextLink: { label: string; href: string };
+}
+
+const {
+	pageTitle,
+	eyebrow,
+	subtitle,
+	breadcrumbs,
+	personName,
+	designation,
+	photoSrc,
+	photoAlt,
+	pullQuote,
+	paragraphs,
+	credentials,
+	prevLink,
+	nextLink
+} = Astro.props;
+---
+
+<PageHeader title={pageTitle} eyebrow={eyebrow} subtitle={subtitle} breadcrumbs={breadcrumbs} />
+
+<main class="flex-1 w-full py-12 sm:py-16">
+	<div class="max-w-7xl mx-auto px-4 sm:px-6">
+		<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+			<!-- LEFT COLUMN: Sticky Portrait & Nameplate Card (4 Cols) -->
+			<aside class="lg:col-span-4 lg:sticky lg:top-8 space-y-6">
+				<div class="leader-reveal group relative rounded-2xl overflow-hidden bg-pure-white border-2 border-pure-white shadow-lg">
+					<!-- Portrait Image Frame -->
+					<div class="relative aspect-[4/5] bg-warm-ivory overflow-hidden">
+						<img
+							src={photoSrc}
+							alt={photoAlt}
+							class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
+						/>
+						<!-- Subtle Corner Brand Accent -->
+						<div
+							class="absolute top-3 left-3 px-3 py-1 rounded-full bg-charcoal/85 backdrop-blur-sm border border-brand-orange/40 text-[10px] font-bold uppercase tracking-widest text-brand-orange"
+						>
+							{designation}
+						</div>
+					</div>
+
+					<!-- Deep Charcoal Nameplate Footer -->
+					<div class="bg-charcoal text-warm-ivory p-5 border-t-[3px] border-brand-orange">
+						<h2 class="font-display text-xl sm:text-2xl text-pure-white font-normal leading-snug">
+							{personName}
+						</h2>
+						<p class="text-xs font-bold uppercase tracking-wider text-brand-orange mt-1">
+							{designation}
+						</p>
+						<p class="text-xs text-warm-sand/80 mt-1">
+							S.S.D.P.C. Girls (P.G.) College, Roorkee
+						</p>
+					</div>
+				</div>
+			</aside>
+
+			<!-- RIGHT COLUMN: Editorial Message & Credentials (8 Cols) -->
+			<div class="lg:col-span-8 space-y-8">
+				<!-- Highlighted Pull-Quote Callout -->
+				<blockquote class="leader-reveal relative bg-pure-white border border-warm-sand rounded-2xl p-6 sm:p-8 shadow-sm overflow-hidden">
+					<span
+						class="absolute -top-3 left-5 font-display text-7xl text-brand-orange/20 select-none pointer-events-none"
+						aria-hidden="true"
+					>
+						&ldquo;
+					</span>
+					<div class="relative z-10 flex items-start gap-4">
+						<div class="hidden sm:flex w-10 h-10 rounded-xl bg-brand-orange/15 border border-brand-orange/30 text-brand-orange items-center justify-center shrink-0 mt-1">
+							<Quote class="w-5 h-5" />
+						</div>
+						<p class="font-display text-lg sm:text-xl lg:text-2xl text-charcoal leading-relaxed font-normal italic">
+							{pullQuote}
+						</p>
+					</div>
+				</blockquote>
+
+				<!-- Full Message Body -->
+				<article class="leader-reveal bg-pure-white border border-warm-sand rounded-2xl p-6 sm:p-8 shadow-sm space-y-5">
+					<div class="flex items-center gap-3 pb-2 border-b border-warm-sand/70">
+						<span class="w-1.5 h-7 rounded-full bg-brand-orange shrink-0" aria-hidden="true" />
+						<h2 class="font-display text-2xl text-charcoal font-normal">
+							{pageTitle}
+						</h2>
+					</div>
+
+					<div class="space-y-4 text-base text-body-text leading-[1.78]">
+						{paragraphs.map((para) => <p>{para}</p>)}
+					</div>
+
+					<!-- Formal Sign-off -->
+					<div class="pt-5 mt-6 border-t border-warm-sand flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+						<div>
+							<p class="font-display text-lg text-charcoal">{personName}</p>
+							<p class="text-xs font-bold uppercase tracking-wider text-brand-orange">
+								{designation}, S.S.D.P.C. Girls P.G. College, Roorkee
+							</p>
+						</div>
+					</div>
+				</article>
+
+				<!-- Optional Academic Credentials & Profile Card (Used on Principal's Page) -->
+				{
+					credentials && credentials.length > 0 && (
+						<section
+							class="leader-reveal bg-pure-white border border-warm-sand rounded-2xl p-6 sm:p-8 shadow-sm space-y-5"
+							aria-labelledby="credentials-heading"
+						>
+							<div class="flex items-center gap-3 pb-2 border-b border-warm-sand/70">
+								<div class="w-9 h-9 rounded-lg bg-brand-orange/15 border border-brand-orange/30 text-brand-orange flex items-center justify-center shrink-0">
+									<GraduationCap class="w-5 h-5" />
+								</div>
+								<div>
+									<span class="block text-[10px] font-bold uppercase tracking-widest text-brand-orange">
+										Academic Profile
+									</span>
+									<h3 id="credentials-heading" class="font-display text-xl sm:text-2xl text-charcoal font-normal">
+										Qualifications &amp; Academic Record
+									</h3>
+								</div>
+							</div>
+
+							<dl class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+								{credentials.map((item) => (
+									<div class="rounded-xl bg-warm-ivory/50 border border-warm-sand p-4 hover:border-brand-orange/60 transition-colors">
+										<dt class="text-[11px] font-bold uppercase tracking-wider text-brand-orange mb-1 flex items-center gap-1.5">
+											<Award class="w-3.5 h-3.5 shrink-0" />
+											<span>{item.label}</span>
+										</dt>
+										<dd class="text-sm font-semibold text-charcoal leading-snug">
+											{item.value}
+										</dd>
+										{item.subValues && item.subValues.length > 0 && (
+											<ul class="mt-1.5 space-y-1 text-xs text-muted-text">
+												{item.subValues.map((sub) => (
+													<li>{sub}</li>
+												))}
+											</ul>
+										)}
+									</div>
+								))}
+							</dl>
+						</section>
+					)
+				}
+			</div>
+		</div>
+
+		<!-- Continue Exploring Strip -->
+		<nav
+			aria-label="Related About Pages"
+			class="mt-12 pt-8 border-t border-warm-sand flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4"
+		>
+			<a
+				href={prevLink.href}
+				class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-pure-white border border-warm-sand hover:border-brand-orange text-sm font-bold text-charcoal hover:text-brand-orange transition-all"
+			>
+				<ArrowLeft class="w-4 h-4" />
+				<span>{prevLink.label}</span>
+			</a>
+
+			<a
+				href={nextLink.href}
+				class="inline-flex items-center justify-between sm:justify-end gap-2 px-5 py-3 rounded-xl bg-charcoal hover:bg-brand-orange text-pure-white hover:text-charcoal text-sm font-bold transition-all shadow-sm"
+			>
+				<span>{nextLink.label}</span>
+				<ArrowRight class="w-4 h-4" />
+			</a>
+		</nav>
+	</div>
+</main>
+
+<script>
+	import { gsap } from 'gsap';
+	import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+	if (typeof window !== 'undefined') {
+		gsap.registerPlugin(ScrollTrigger);
+
+		const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		if (!prefersReducedMotion) {
+			gsap.utils.toArray<HTMLElement>('.leader-reveal').forEach((el) => {
+				gsap.fromTo(
+					el,
+					{ y: 18 },
+					{
+						scrollTrigger: {
+							trigger: el,
+							start: 'top 90%',
+							toggleActions: 'play none none none'
+						},
+						y: 0,
+						duration: 0.6,
+						ease: 'power2.out',
+						clearProps: 'transform'
+					}
+				);
+			});
+		}
+	}
+</script>

@@ -1,0 +1,342 @@
+---
+import {
+	ArrowLeft,
+	ArrowRight,
+	Award,
+	BookOpen,
+	Building,
+	ClipboardList,
+	GraduationCap,
+	Network,
+	ShieldCheck,
+	Users
+} from '@lucide/astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/ui/PageHeader.astro';
+
+const officeBearers = ['Treasurer', 'Secretary', 'Deputy Secretary'];
+
+const functionalWings = [
+	{
+		title: 'Academic',
+		icon: GraduationCap,
+		items: ['HOD', 'Faculty Members', 'Technical Staff', 'Non Teaching Staff']
+	},
+	{
+		title: 'IQAC',
+		icon: Award,
+		items: ['Internal Quality Assurance Cell (IQAC)']
+	},
+	{
+		title: 'Associations',
+		icon: Users,
+		items: ['Staff', 'Alumni', 'P.T.A.']
+	},
+	{
+		title: 'Library',
+		icon: BookOpen,
+		items: ['Central Library & Reading Room']
+	},
+	{
+		title: 'Cell',
+		icon: ShieldCheck,
+		items: [
+			'Women Safety and Empowerment',
+			'Grievance Redressal Staff / Students',
+			'Administrative and Academic Audit',
+			'Career Guidance',
+			'Vistaar Prakostha',
+			'Green Brigade',
+			'Anti Drug Cell'
+		]
+	},
+	{
+		title: 'Functional Committees',
+		icon: ClipboardList,
+		items: [
+			'Admission',
+			'Students Welfare',
+			'Library',
+			'Discipline / Anti Ragging',
+			'Cultural',
+			'Sports',
+			'Magazine',
+			'Research',
+			'Research Journal',
+			'Exam',
+			'Time Table',
+			'Purchase',
+			'ST/SC/OBC',
+			'Report Media / Photo Library / Website Updating'
+		]
+	},
+	{
+		title: 'Administrative Wing',
+		icon: Building,
+		items: ['Office Superintendent', 'Other Office Staff', 'Support Staff']
+	},
+	{
+		title: 'Auxiliary Bodies',
+		icon: Network,
+		items: ['N.S.S.', 'Red Ribbon Club', 'Inspire Club', 'RTI']
+	}
+];
+---
+
+<BaseLayout
+	title="College Organogram | S.S.D.P.C. Girls P.G. College, Roorkee"
+	description="Official organizational structure and governance hierarchy of Sri Sanatan Dharm Prakash Chand Kanya Snatkottar Mahavidyalaya, Roorkee."
+>
+	<PageHeader
+		title="College Organogram"
+		eyebrow="Administration • Governance Structure"
+		subtitle="Sri Sanatan Dharm Prakash Chand Kanya Snatkottar Mahavidyalaya, Roorkee (Haridwar, Uttarakhand)"
+		breadcrumbs={[
+			{ label: 'Administration', href: '/administration/vision-mission' },
+			{ label: 'Organogram' }
+		]}
+	/>
+
+	<main class="flex-1 w-full py-12 sm:py-16">
+		<div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-16">
+			<!-- ========================================== -->
+			<!-- TIER 1: EXECUTIVE GOVERNANCE PYRAMID       -->
+			<!-- ========================================== -->
+			<section
+				aria-labelledby="governance-heading"
+				class="org-reveal bg-pure-white border border-warm-sand rounded-3xl p-6 sm:p-10 shadow-sm"
+			>
+				<div class="text-center max-w-2xl mx-auto mb-10">
+					<span class="text-xs font-bold uppercase tracking-widest text-brand-orange block mb-1.5">
+						Governance Hierarchy
+					</span>
+					<h2 id="governance-heading" class="font-display text-2xl sm:text-3xl text-charcoal font-normal">
+						Institutional Leadership &amp; Management
+					</h2>
+				</div>
+
+				<div id="governance-pyramid" class="flex flex-col items-center max-w-3xl mx-auto">
+					<!-- Level 1: Apex Sabha -->
+					<div class="gov-node w-full max-w-md px-6 py-3.5 rounded-xl bg-charcoal text-pure-white font-display text-lg sm:text-xl text-center shadow-md border-2 border-brand-orange">
+						Sanatan Dharm Rakshini Sabha
+					</div>
+
+					<!-- Connector -->
+					<div class="flex flex-col items-center" aria-hidden="true">
+						<div class="gov-line-v w-[2px] h-6 bg-brand-orange origin-top" />
+						<div class="gov-dot w-2.5 h-2.5 rounded-full bg-brand-orange shadow-[0_0_8px_rgba(244,133,53,0.7)]" />
+					</div>
+
+					<!-- Level 2: Management Committee -->
+					<div class="gov-node w-full max-w-sm px-6 py-3 rounded-xl bg-brand-orange text-charcoal font-interface text-sm sm:text-base font-bold text-center shadow-sm">
+						Management Committee
+					</div>
+
+					<div class="gov-line-v w-[2px] h-6 bg-brand-orange/70 origin-top" aria-hidden="true" />
+
+					<!-- Level 3: President -->
+					<div class="gov-node w-56 px-6 py-2.5 rounded-xl bg-warm-ivory text-charcoal font-interface text-sm font-bold text-center border-2 border-charcoal shadow-xs hover:border-brand-orange transition-colors">
+						President
+					</div>
+
+					<div class="gov-line-v w-[2px] h-5 bg-brand-orange/70 origin-top" aria-hidden="true" />
+
+					<!-- Level 4: Vice President -->
+					<div class="gov-node w-56 px-6 py-2.5 rounded-xl bg-warm-ivory text-charcoal font-interface text-sm font-bold text-center border border-charcoal/60 shadow-xs hover:border-brand-orange transition-colors">
+						Vice President
+					</div>
+
+					<div class="gov-line-v w-[2px] h-6 bg-brand-orange/70 origin-top" aria-hidden="true" />
+
+					<!-- Level 5: 3 Office Bearers -->
+					<div class="relative w-full">
+						<div
+							class="gov-line-h hidden sm:block absolute top-0 left-1/6 right-1/6 h-[2px] bg-brand-orange/70 origin-center"
+							aria-hidden="true"
+						/>
+						<div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-5 pt-0 sm:pt-5">
+							{
+								officeBearers.map((role) => (
+									<div class="relative flex flex-col items-center">
+										<div
+											class="gov-line-v hidden sm:block w-[2px] h-5 bg-brand-orange/70 -mt-5 origin-top"
+											aria-hidden="true"
+										/>
+										<div class="gov-node w-full px-4 py-2.5 rounded-xl bg-pure-white border border-warm-sand hover:border-brand-orange text-center font-interface text-xs sm:text-sm font-bold text-charcoal shadow-2xs transition-colors">
+											{role}
+										</div>
+									</div>
+								))
+							}
+						</div>
+					</div>
+
+					<!-- Connector to Principal -->
+					<div class="flex flex-col items-center mt-1" aria-hidden="true">
+						<div class="gov-line-v w-[2px] h-6 bg-brand-orange origin-top" />
+						<div class="gov-dot w-2.5 h-2.5 rounded-full bg-brand-orange shadow-[0_0_8px_rgba(244,133,53,0.7)]" />
+					</div>
+
+					<!-- Level 6: Principal -->
+					<div class="gov-node w-full max-w-xs px-8 py-4 rounded-2xl bg-charcoal text-pure-white font-display text-xl sm:text-2xl text-center shadow-lg border-2 border-brand-orange flex items-center justify-center gap-3">
+						<GraduationCap class="w-6 h-6 text-brand-orange shrink-0" />
+						<span>Principal</span>
+					</div>
+				</div>
+			</section>
+
+			<!-- ========================================== -->
+			<!-- TIER 2: 8 FUNCTIONAL WINGS                 -->
+			<!-- ========================================== -->
+			<section aria-labelledby="wings-heading" class="space-y-8">
+				<div class="org-reveal flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-warm-sand">
+					<div>
+						<span class="text-xs font-bold uppercase tracking-widest text-brand-orange block mb-1.5">
+							Operational Structure
+						</span>
+						<h2 id="wings-heading" class="font-display text-2xl sm:text-3xl text-charcoal font-normal">
+							Academic, Administrative &amp; Functional Wings
+						</h2>
+					</div>
+					<p class="text-xs sm:text-sm text-muted-text">
+						8 specialized wings operating under the Principal
+					</p>
+				</div>
+
+				<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+					{
+						functionalWings.map((wing) => {
+							const IconComponent = wing.icon;
+							return (
+								<article class="org-reveal group bg-pure-white border border-warm-sand hover:border-brand-orange rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col">
+									{/* Wing Header */}
+									<div class="bg-warm-ivory/80 px-6 py-4 border-b border-warm-sand flex items-center justify-between gap-3">
+										<div class="flex items-center gap-3">
+											<div class="w-9 h-9 rounded-lg bg-brand-orange text-charcoal flex items-center justify-center shrink-0 shadow-2xs">
+												<IconComponent class="w-4 h-4 stroke-[2.2]" />
+											</div>
+											<h3 class="font-display text-lg text-charcoal font-normal leading-snug">
+												{wing.title}
+											</h3>
+										</div>
+										<span class="px-2.5 py-0.5 rounded-full bg-pure-white border border-warm-sand text-[11px] font-bold text-muted-text shrink-0">
+											{wing.items.length}
+										</span>
+									</div>
+
+									{/* Wing Items */}
+									<ul class="p-6 space-y-2.5 flex-1">
+										{wing.items.map((item) => (
+											<li class="flex items-start gap-2.5 text-sm text-body-text leading-snug">
+												<span
+													class="w-1.5 h-1.5 rounded-full bg-brand-orange shrink-0 mt-2"
+													aria-hidden="true"
+												/>
+												<span>{item}</span>
+											</li>
+										))}
+									</ul>
+								</article>
+							);
+						})
+					}
+				</div>
+			</section>
+
+			<!-- Bottom Navigation -->
+			<nav
+				aria-label="Administration Pages"
+				class="pt-8 border-t border-warm-sand flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4"
+			>
+				<a
+					href="/administration/vision-mission"
+					class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-pure-white border border-warm-sand hover:border-brand-orange text-sm font-bold text-charcoal hover:text-brand-orange transition-all"
+				>
+					<ArrowLeft class="w-4 h-4" />
+					<span>Back to Vision &amp; Mission</span>
+				</a>
+
+				<a
+					href="/administration/management-committee"
+					class="inline-flex items-center justify-between sm:justify-end gap-2 px-5 py-3 rounded-xl bg-charcoal hover:bg-brand-orange text-pure-white hover:text-charcoal text-sm font-bold transition-all shadow-sm"
+				>
+					<span>Next: College Management Committee</span>
+					<ArrowRight class="w-4 h-4" />
+				</a>
+			</nav>
+		</div>
+	</main>
+</BaseLayout>
+
+<script>
+	import { gsap } from 'gsap';
+	import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+	if (typeof window !== 'undefined') {
+		gsap.registerPlugin(ScrollTrigger);
+
+		const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		if (!prefersReducedMotion) {
+			// Option 3: Interactive Scroll-Linked Spotlight Tree
+			const pyramid = document.getElementById('governance-pyramid');
+			if (pyramid) {
+				const govNodes = Array.from(pyramid.querySelectorAll('.gov-node')) as HTMLElement[];
+
+				gsap.fromTo(
+					govNodes,
+					{ y: 18, scale: 0.98 },
+					{
+						scrollTrigger: {
+							trigger: pyramid,
+							start: 'top 80%',
+							end: 'bottom 65%',
+							scrub: 0.8
+						},
+						y: 0,
+						scale: 1,
+						stagger: 0.15,
+						ease: 'power2.out',
+						clearProps: 'transform'
+					}
+				);
+
+				// Hover spotlight: highlight hovered node and gently dim others
+				govNodes.forEach((node) => {
+					node.addEventListener('mouseenter', () => {
+						govNodes.forEach((other) => {
+							if (other === node) {
+								gsap.to(other, { scale: 1.04, opacity: 1, duration: 0.25, ease: 'power2.out' });
+							} else {
+								gsap.to(other, { opacity: 0.45, scale: 0.99, duration: 0.25, ease: 'power2.out' });
+							}
+						});
+					});
+
+					node.addEventListener('mouseleave', () => {
+						govNodes.forEach((other) => {
+							gsap.to(other, { scale: 1, opacity: 1, duration: 0.25, ease: 'power2.out', clearProps: 'transform' });
+						});
+					});
+				});
+			}
+
+			gsap.utils.toArray<HTMLElement>('.org-reveal').forEach((el) => {
+				gsap.fromTo(
+					el,
+					{ y: 16 },
+					{
+						scrollTrigger: {
+							trigger: el,
+							start: 'top 90%',
+							toggleActions: 'play none none none'
+						},
+						y: 0,
+						duration: 0.55,
+						ease: 'power2.out',
+						clearProps: 'transform'
+					}
+				);
+			});
+		}
+	}
+</script>

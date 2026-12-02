@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/ui/PageHeader.astro';
+import FacultyDirectory from '../../components/sections/FacultyDirectory.astro';
+import { pgFacultyList } from '../../data/faculty';
+---
+
+<BaseLayout
+	title="Faculty, Post Graduate (S.F.S.) | S.S.D.P.C. Girls P.G. College, Roorkee"
+	description="Postgraduate (Self Financing Scheme) faculty list of S.S.D.P.C. Girls P.G. College, Roorkee."
+>
+	<PageHeader
+		title="Faculty, Post Graduate (S.F.S.)"
+		eyebrow="People • Academic Faculty"
+		subtitle="Postgraduate faculty members in Drawing & Painting and Political Science (Self Financing Scheme)."
+		breadcrumbs={[
+			{ label: 'People', href: '/people/faculty-post-graduate-sfs' },
+			{ label: 'Faculty, Post Graduate (S.F.S.)' }
+		]}
+	/>
+
+	<FacultyDirectory
+		sections={[
+			{
+				title: 'Post Graduate Faculty (S.F.S.)',
+				badge: 'Postgraduate',
+				members: pgFacultyList
+			}
+		]}
+		prevLink={{ label: 'Back to Home', href: '/' }}
+		nextLink={{ label: 'Next: Faculty List (Graduate Course)', href: '/people/faculty-graduate' }}
+	/>
+</BaseLayout>

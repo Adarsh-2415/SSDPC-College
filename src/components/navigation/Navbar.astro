@@ -1,0 +1,154 @@
+---
+import { ChevronDown, Menu, X } from '@lucide/astro';
+import { navigationItems } from '../../data/navigation';
+---
+
+<nav class="bg-brand-orange text-charcoal border-b border-[#DE7224] shadow-sm sticky top-0 z-40 select-none" aria-label="Main Navigation">
+	<div class="max-w-7xl mx-auto px-4 sm:px-6">
+		<div class="flex items-center justify-between lg:justify-center h-12">
+			<!-- Mobile Brand / Menu Label -->
+			<div class="flex items-center gap-2 lg:hidden font-display font-bold text-sm tracking-wide">
+				<span>Quick Navigation</span>
+			</div>
+
+			<!-- Mobile Menu Button -->
+			<button
+				id="mobile-menu-toggle"
+				type="button"
+				class="lg:hidden p-2 rounded-lg text-charcoal hover:bg-brand-orange-hover focus:outline-none focus:ring-2 focus:ring-charcoal transition-colors"
+				aria-controls="mobile-nav-menu"
+				aria-expanded="false"
+				aria-label="Toggle navigation menu"
+			>
+				<Menu id="menu-icon-open" class="w-5 h-5" />
+				<X id="menu-icon-close" class="w-5 h-5 hidden" />
+			</button>
+
+			<!-- Desktop Navigation Bar -->
+			<ul class="hidden lg:flex items-center justify-center gap-0.5 xl:gap-1 w-full text-[13px] font-bold tracking-tight">
+				{navigationItems.map((item) => (
+					<li class="relative group">
+						<a
+							href={item.href}
+							class="flex items-center gap-1 px-2.5 xl:px-3 py-3 rounded hover:bg-brand-orange-hover hover:text-charcoal focus:outline-none focus:ring-2 focus:ring-charcoal transition-all duration-150 whitespace-nowrap"
+							aria-haspopup={item.children ? 'true' : undefined}
+						>
+							<span>{item.label}</span>
+							{item.children && (
+								<ChevronDown class="w-3.5 h-3.5 opacity-80 group-hover:rotate-180 group-hover:opacity-100 transition-transform duration-200" />
+							)}
+						</a>
+
+						{/* Desktop Dropdown Menu */}
+						{item.children && (
+							<div class="absolute left-0 top-full pt-1 opacity-0 pointer-events-none translate-y-1 group-hover:opacity-100 group-hover:pointer-events-auto group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:pointer-events-auto group-focus-within:translate-y-0 transition-all duration-200 z-50">
+								<ul class="bg-pure-white text-charcoal rounded-b-lg shadow-xl border border-warm-sand py-2 min-w-[220px] max-w-[280px]">
+									{item.children.map((subItem) => (
+										<li>
+											<a
+												href={subItem.href}
+												class="block px-4 py-2 text-xs font-semibold text-charcoal hover:bg-warm-ivory hover:text-brand-orange transition-colors duration-150"
+											>
+												{subItem.label}
+											</a>
+										</li>
+									))}
+								</ul>
+							</div>
+						)}
+					</li>
+				))}
+			</ul>
+		</div>
+	</div>
+
+	<!-- Mobile Dropdown Accordion Drawer -->
+	<div id="mobile-nav-menu" class="hidden lg:hidden bg-warm-ivory border-t border-warm-sand shadow-inner max-h-[75vh] overflow-y-auto">
+		<ul class="px-4 py-3 space-y-1 text-sm font-semibold text-charcoal">
+			{navigationItems.map((item, index) => (
+				<li class="border-b border-warm-sand/60 last:border-b-0 pb-1">
+					{item.children ? (
+						<div>
+							<button
+								type="button"
+								class="mobile-submenu-toggle flex items-center justify-between w-full py-2.5 text-left text-charcoal font-bold hover:text-brand-orange focus:outline-none"
+								aria-expanded="false"
+								data-target={`submenu-${index}`}
+							>
+								<span>{item.label}</span>
+								<ChevronDown class="w-4 h-4 transition-transform duration-200" />
+							</button>
+							<ul id={`submenu-${index}`} class="hidden pl-3 pb-2 space-y-1 text-xs text-body-text">
+								{item.children.map((subItem) => (
+									<li>
+										<a
+											href={subItem.href}
+											class="block py-1.5 px-2 rounded hover:bg-warm-sand/50 hover:text-brand-orange transition-colors"
+										>
+											{subItem.label}
+										</a>
+									</li>
+								))}
+							</ul>
+						</div>
+					) : (
+						<a
+							href={item.href}
+							class="block py-2.5 text-charcoal font-bold hover:text-brand-orange transition-colors"
+						>
+							{item.label}
+						</a>
+					)}
+				</li>
+			))}
+		</ul>
+	</div>
+</nav>
+
+<script>
+	// Interactive mobile navigation toggle
+	const toggleBtn = document.getElementById('mobile-menu-toggle');
+	const mobileMenu = document.getElementById('mobile-nav-menu');
+	const iconOpen = document.getElementById('menu-icon-open');
+	const iconClose = document.getElementById('menu-icon-close');
+
+	if (toggleBtn && mobileMenu && iconOpen && iconClose) {
+		toggleBtn.addEventListener('click', () => {
+			const isExpanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+			toggleBtn.setAttribute('aria-expanded', String(!isExpanded));
+			mobileMenu.classList.toggle('hidden');
+			iconOpen.classList.toggle('hidden');
+			iconClose.classList.toggle('hidden');
+		});
+
+		// Submenu accordion toggles on mobile
+		const submenuToggles = document.querySelectorAll('.mobile-submenu-toggle');
+		submenuToggles.forEach((btn) => {
+			btn.addEventListener('click', () => {
+				const targetId = btn.getAttribute('data-target');
+				if (targetId) {
+					const targetSubmenu = document.getElementById(targetId);
+					const chevron = btn.querySelector('svg');
+					if (targetSubmenu) {
+						targetSubmenu.classList.toggle('hidden');
+						const isSubOpen = !targetSubmenu.classList.contains('hidden');
+						btn.setAttribute('aria-expanded', String(isSubOpen));
+						if (chevron) {
+							chevron.style.transform = isSubOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+						}
+					}
+				}
+			});
+		});
+
+		// Close mobile menu on Escape key
+		document.addEventListener('keydown', (e) => {
+			if (e.key === 'Escape' && !mobileMenu.classList.contains('hidden')) {
+				mobileMenu.classList.add('hidden');
+				toggleBtn.setAttribute('aria-expanded', 'false');
+				iconOpen.classList.remove('hidden');
+				iconClose.classList.add('hidden');
+			}
+		});
+	}
+</script>

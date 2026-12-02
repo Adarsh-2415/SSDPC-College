@@ -1,0 +1,48 @@
+import { z } from 'zod';
+
+/**
+ * Validates that an optional URL only uses safe http(s) or root-relative `/` paths.
+ * Blocks `javascript:`, `data:`, `vbscript:`, etc.
+ */
+function isSafeUrl(val: string): boolean {
+	if (!val) return true;
+	if (val.startsWith('/') && !val.startsWith('//')) return true;
+	try {
+		const parsed = new URL(val);
+		return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+	} catch {
+		return false;
+	}
+}
+
+const safeOptionalUrlSchema = z
+	.string()
+	.trim()
+	.max(500, 'URL must be 500 characters or fewer')
+	.refine(isSafeUrl, { message: 'Only https://, http://, or / relative URLs are allowed' })
+	.optional()
+	.or(z.literal(''));
+
+export const loginSchema = z.object({
+	email: z.string().trim().email('Valid email is required').max(255),
+	password: z.string().min(1, 'Password is required').max(200)
+});
+
+export const noticeCreateSchema = z.object({
+	title: z.string().trim().min(3, 'Title must be at least 3 characters').max(300),
+	category: z.enum(['spotlight', 'news']),
+	department: z.string().trim().min(2, 'Department is required').max(120),
+	summary: z.string().trim().max(1000).optional().or(z.literal('')),
+	publishedAt: z
+		.string()
+		.regex(/^\d{4}-\d{2}-\d{2}$/, 'Date must be in YYYY-MM-DD format'),
+	attachmentUrl: safeOptionalUrlSchema,
+	externalUrl: safeOptionalUrlSchema,
+	isNew: z.boolean().optional().default(true),
+	isPinned: z.boolean().optional().default(false),
+	isPublished: z.boolean().optional().default(true)
+});
+
+export const noticeUpdateSchema = noticeCreateSchema.partial().extend({
+	id: z.number().int().positive()
+});

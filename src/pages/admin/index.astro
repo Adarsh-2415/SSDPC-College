@@ -1,0 +1,410 @@
+---
+import '../../styles/global.css';
+import { ExternalLink, LogOut, Megaphone, Plus, ShieldCheck } from '@lucide/astro';
+
+const adminEmail = Astro.locals.admin?.email || 'Admin';
+const todayIso = new Date().toISOString().slice(0, 10);
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta name="robots" content="noindex, nofollow" />
+		<title>Admin Dashboard | S.S.D.P.C. Girls P.G. College</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;500;600;700&display=swap"
+			rel="stylesheet"
+		/>
+	</head>
+	<body class="bg-warm-ivory text-body-text font-body antialiased min-h-screen flex flex-col">
+		<!-- Top Admin Bar -->
+		<header class="bg-charcoal text-pure-white border-b-[3px] border-brand-orange">
+			<div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+				<div class="flex items-center gap-3">
+					<div class="w-10 h-10 rounded-xl bg-brand-orange text-charcoal flex items-center justify-center shrink-0">
+						<ShieldCheck class="w-5 h-5 stroke-[2.2]" />
+					</div>
+					<div>
+						<h1 class="font-display text-xl text-pure-white font-normal leading-tight">
+							S.S.D.P.C. Admin Panel
+						</h1>
+						<p class="text-xs text-warm-sand/80">
+							Signed in as <strong class="text-brand-orange">{adminEmail}</strong>
+						</p>
+					</div>
+				</div>
+
+				<div class="flex items-center gap-3">
+					<a
+						href="/"
+						target="_blank"
+						rel="noopener noreferrer"
+						class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-dark-surface hover:bg-brand-orange text-warm-ivory hover:text-charcoal text-xs font-bold transition-colors"
+					>
+						<span>View Live Site</span>
+						<ExternalLink class="w-3.5 h-3.5" />
+					</a>
+					<button
+						id="logout-btn"
+						type="button"
+						class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-red-600/90 hover:bg-red-700 text-pure-white text-xs font-bold transition-colors cursor-pointer"
+					>
+						<LogOut class="w-3.5 h-3.5" />
+						<span>Logout</span>
+					</button>
+				</div>
+			</div>
+		</header>
+
+		<main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-8">
+			<!-- Status Feedback Banner -->
+			<div
+				id="admin-feedback"
+				class="hidden rounded-xl px-4 py-3 text-xs font-bold border"
+				role="status"
+			></div>
+
+			<!-- Publish New Spotlight / News Form -->
+			<section class="bg-pure-white border border-warm-sand rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+				<div class="flex items-center gap-3 pb-3 border-b border-warm-sand">
+					<div class="w-9 h-9 rounded-lg bg-brand-orange/15 border border-brand-orange/35 text-brand-orange flex items-center justify-center">
+						<Megaphone class="w-4 h-4" />
+					</div>
+					<div>
+						<h2 class="font-display text-2xl text-charcoal font-normal">
+							Publish Spotlight or News &amp; Announcement
+						</h2>
+						<p class="text-xs text-muted-text">
+							Published items appear immediately on the homepage under the Hero Slider.
+						</p>
+					</div>
+				</div>
+
+				<form id="create-notice-form" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+					<div>
+						<label for="category" class="block text-xs font-bold uppercase tracking-wider text-charcoal mb-1.5">
+							Section *
+						</label>
+						<select
+							id="category"
+							name="category"
+							required
+							class="w-full px-3.5 py-2.5 rounded-xl bg-warm-ivory/60 border border-warm-sand focus:border-brand-orange focus:bg-pure-white focus:outline-none text-sm text-charcoal"
+						>
+							<option value="spotlight">Spotlight (Priority Highlights)</option>
+							<option value="news">News &amp; Announcements</option>
+						</select>
+					</div>
+
+					<div>
+						<label for="publishedAt" class="block text-xs font-bold uppercase tracking-wider text-charcoal mb-1.5">
+							Publish Date *
+						</label>
+						<input
+							id="publishedAt"
+							name="publishedAt"
+							type="date"
+							required
+							value={todayIso}
+							class="w-full px-3.5 py-2.5 rounded-xl bg-warm-ivory/60 border border-warm-sand focus:border-brand-orange focus:bg-pure-white focus:outline-none text-sm text-charcoal"
+						/>
+					</div>
+
+					<div class="md:col-span-2">
+						<label for="title" class="block text-xs font-bold uppercase tracking-wider text-charcoal mb-1.5">
+							Notice Title *
+						</label>
+						<input
+							id="title"
+							name="title"
+							type="text"
+							required
+							maxlength="300"
+							placeholder="e.g., Online Samarth Admission Registration Open for Session 2026–27"
+							class="w-full px-3.5 py-2.5 rounded-xl bg-warm-ivory/60 border border-warm-sand focus:border-brand-orange focus:bg-pure-white focus:outline-none text-sm text-charcoal"
+						/>
+					</div>
+
+					<div>
+						<label for="department" class="block text-xs font-bold uppercase tracking-wider text-charcoal mb-1.5">
+							Department / Cell *
+						</label>
+						<input
+							id="department"
+							name="department"
+							type="text"
+							required
+							maxlength="120"
+							placeholder="e.g., Admission Cell, Examination Cell, IQAC"
+							class="w-full px-3.5 py-2.5 rounded-xl bg-warm-ivory/60 border border-warm-sand focus:border-brand-orange focus:bg-pure-white focus:outline-none text-sm text-charcoal"
+						/>
+					</div>
+
+					<div>
+						<label for="externalUrl" class="block text-xs font-bold uppercase tracking-wider text-charcoal mb-1.5">
+							Link / PDF URL (Optional)
+						</label>
+						<input
+							id="externalUrl"
+							name="externalUrl"
+							type="text"
+							maxlength="500"
+							placeholder="https://... or /circulars/notice.pdf"
+							class="w-full px-3.5 py-2.5 rounded-xl bg-warm-ivory/60 border border-warm-sand focus:border-brand-orange focus:bg-pure-white focus:outline-none text-sm text-charcoal"
+						/>
+					</div>
+
+					<div class="md:col-span-2">
+						<label for="summary" class="block text-xs font-bold uppercase tracking-wider text-charcoal mb-1.5">
+							Short Summary (Optional)
+						</label>
+						<textarea
+							id="summary"
+							name="summary"
+							rows="2"
+							maxlength="1000"
+							placeholder="Brief 1-line description shown below the notice title..."
+							class="w-full px-3.5 py-2.5 rounded-xl bg-warm-ivory/60 border border-warm-sand focus:border-brand-orange focus:bg-pure-white focus:outline-none text-sm text-charcoal"
+						></textarea>
+					</div>
+
+					<div class="md:col-span-2 flex flex-wrap items-center gap-6 pt-1">
+						<label class="inline-flex items-center gap-2 text-xs font-semibold text-charcoal cursor-pointer">
+							<input type="checkbox" name="isNew" checked class="accent-brand-orange w-4 h-4" />
+							<span>Show "NEW" Badge</span>
+						</label>
+						<label class="inline-flex items-center gap-2 text-xs font-semibold text-charcoal cursor-pointer">
+							<input type="checkbox" name="isPinned" class="accent-brand-orange w-4 h-4" />
+							<span>Pin to Top</span>
+						</label>
+						<label class="inline-flex items-center gap-2 text-xs font-semibold text-charcoal cursor-pointer">
+							<input type="checkbox" name="isPublished" checked class="accent-brand-orange w-4 h-4" />
+							<span>Publish Immediately</span>
+						</label>
+					</div>
+
+					<div class="md:col-span-2 pt-2">
+						<button
+							type="submit"
+							class="inline-flex items-center gap-2 bg-brand-orange hover:bg-brand-orange-hover text-charcoal font-bold text-sm px-6 py-3 rounded-xl transition-colors shadow-sm cursor-pointer"
+						>
+							<Plus class="w-4 h-4" />
+							<span>Publish Notice</span>
+						</button>
+					</div>
+				</form>
+			</section>
+
+			<!-- Existing Notices Table -->
+			<section class="bg-pure-white border border-warm-sand rounded-2xl shadow-sm overflow-hidden">
+				<div class="px-6 py-4 border-b border-warm-sand flex items-center justify-between">
+					<h2 class="font-display text-xl text-charcoal font-normal">
+						Manage Published &amp; Draft Notices
+					</h2>
+					<span id="notices-count-badge" class="text-xs font-bold text-brand-orange">
+						Loading...
+					</span>
+				</div>
+
+				<div class="overflow-x-auto">
+					<table class="w-full text-left border-collapse min-w-[720px]">
+						<thead>
+							<tr class="bg-charcoal text-pure-white text-[11px] font-bold uppercase tracking-wider border-b-[3px] border-brand-orange">
+								<th class="py-3.5 px-4">Date</th>
+								<th class="py-3.5 px-4">Section</th>
+								<th class="py-3.5 px-4">Title &amp; Department</th>
+								<th class="py-3.5 px-4">Status</th>
+								<th class="py-3.5 px-4 text-right">Actions</th>
+							</tr>
+						</thead>
+						<tbody id="notices-table-body" class="divide-y divide-warm-sand text-sm">
+							<tr>
+								<td colspan="5" class="py-8 px-4 text-center text-muted-text text-xs">
+									Loading notices...
+								</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+		</main>
+
+		<script>
+			interface NoticeRecord {
+				id: number;
+				title: string;
+				category: 'spotlight' | 'news';
+				department: string;
+				publishedAt: string;
+				isNew: boolean;
+				isPinned: boolean;
+				isPublished: boolean;
+			}
+
+			const feedbackEl = document.getElementById('admin-feedback');
+			const tableBody = document.getElementById('notices-table-body');
+			const countBadge = document.getElementById('notices-count-badge');
+			const createForm = document.getElementById('create-notice-form') as HTMLFormElement | null;
+			const logoutBtn = document.getElementById('logout-btn');
+
+			const showFeedback = (message: string, isError = false) => {
+				if (!feedbackEl) return;
+				feedbackEl.textContent = message;
+				feedbackEl.className = isError
+					? 'rounded-xl px-4 py-3 text-xs font-bold border bg-red-50 border-red-200 text-red-700'
+					: 'rounded-xl px-4 py-3 text-xs font-bold border bg-green-50 border-green-200 text-green-800';
+				feedbackEl.classList.remove('hidden');
+			};
+
+			const loadNotices = async () => {
+				if (!tableBody) return;
+				try {
+					const res = await fetch('/api/admin/notices', { credentials: 'same-origin' });
+					if (res.status === 401) {
+						window.location.href = '/admin/login';
+						return;
+					}
+					const data = await res.json();
+					const notices: NoticeRecord[] = data.notices || [];
+
+					if (countBadge) countBadge.textContent = `${notices.length} Total`;
+					tableBody.replaceChildren();
+
+					if (notices.length === 0) {
+						const emptyTr = document.createElement('tr');
+						const emptyTd = document.createElement('td');
+						emptyTd.colSpan = 5;
+						emptyTd.className = 'py-8 px-4 text-center text-muted-text text-xs';
+						emptyTd.textContent = 'No notices yet. Use the form above to publish your first Spotlight or News item.';
+						emptyTr.appendChild(emptyTd);
+						tableBody.appendChild(emptyTr);
+						return;
+					}
+
+					notices.forEach((item) => {
+						const tr = document.createElement('tr');
+						tr.className = 'hover:bg-warm-ivory/50 transition-colors';
+
+						const tdDate = document.createElement('td');
+						tdDate.className = 'py-3.5 px-4 text-xs font-semibold text-charcoal whitespace-nowrap';
+						tdDate.textContent = item.publishedAt;
+
+						const tdCat = document.createElement('td');
+						tdCat.className = 'py-3.5 px-4';
+						const catSpan = document.createElement('span');
+						catSpan.className =
+							item.category === 'spotlight'
+								? 'px-2.5 py-1 rounded-full text-[10px] font-bold uppercase bg-brand-orange/15 text-[#B8520D]'
+								: 'px-2.5 py-1 rounded-full text-[10px] font-bold uppercase bg-warm-ivory text-charcoal border border-warm-sand';
+						catSpan.textContent = item.category === 'spotlight' ? 'Spotlight' : 'News';
+						tdCat.appendChild(catSpan);
+
+						const tdTitle = document.createElement('td');
+						tdTitle.className = 'py-3.5 px-4';
+						const titleDiv = document.createElement('div');
+						titleDiv.className = 'font-semibold text-charcoal text-sm';
+						titleDiv.textContent = item.title;
+						const deptDiv = document.createElement('div');
+						deptDiv.className = 'text-xs text-muted-text mt-0.5';
+						deptDiv.textContent = `${item.department}${item.isPinned ? ' • Pinned' : ''}${item.isNew ? ' • NEW' : ''}`;
+						tdTitle.append(titleDiv, deptDiv);
+
+						const tdStatus = document.createElement('td');
+						tdStatus.className = 'py-3.5 px-4';
+						const statusSpan = document.createElement('span');
+						statusSpan.className = item.isPublished
+							? 'px-2.5 py-1 rounded-full text-[10px] font-bold uppercase bg-green-100 text-green-800'
+							: 'px-2.5 py-1 rounded-full text-[10px] font-bold uppercase bg-gray-100 text-gray-600';
+						statusSpan.textContent = item.isPublished ? 'Published' : 'Draft';
+						tdStatus.appendChild(statusSpan);
+
+						const tdActions = document.createElement('td');
+						tdActions.className = 'py-3.5 px-4 text-right space-x-2 whitespace-nowrap';
+
+						const toggleBtn = document.createElement('button');
+						toggleBtn.type = 'button';
+						toggleBtn.className =
+							'px-2.5 py-1 rounded-lg border border-warm-sand hover:border-brand-orange text-xs font-bold text-charcoal cursor-pointer';
+						toggleBtn.textContent = item.isPublished ? 'Unpublish' : 'Publish';
+						toggleBtn.addEventListener('click', async () => {
+							await fetch('/api/admin/notices', {
+								method: 'PATCH',
+								headers: { 'Content-Type': 'application/json' },
+								credentials: 'same-origin',
+								body: JSON.stringify({ id: item.id, isPublished: !item.isPublished })
+							});
+							loadNotices();
+						});
+
+						const delBtn = document.createElement('button');
+						delBtn.type = 'button';
+						delBtn.className =
+							'px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-600 text-red-700 hover:text-pure-white border border-red-200 text-xs font-bold transition-colors cursor-pointer';
+						delBtn.textContent = 'Delete';
+						delBtn.addEventListener('click', async () => {
+							if (!window.confirm(`Delete "${item.title}"?`)) return;
+							await fetch('/api/admin/notices', {
+								method: 'DELETE',
+								headers: { 'Content-Type': 'application/json' },
+								credentials: 'same-origin',
+								body: JSON.stringify({ id: item.id })
+							});
+							showFeedback('Notice deleted.');
+							loadNotices();
+						});
+
+						tdActions.append(toggleBtn, delBtn);
+						tr.append(tdDate, tdCat, tdTitle, tdStatus, tdActions);
+						tableBody.appendChild(tr);
+					});
+				} catch {
+					showFeedback('Could not load notices. Check MYSQL_URL in .env.', true);
+				}
+			};
+
+			createForm?.addEventListener('submit', async (e) => {
+				e.preventDefault();
+				const fd = new FormData(createForm);
+				const payload = {
+					category: String(fd.get('category') || 'spotlight'),
+					publishedAt: String(fd.get('publishedAt') || ''),
+					title: String(fd.get('title') || ''),
+					department: String(fd.get('department') || ''),
+					externalUrl: String(fd.get('externalUrl') || ''),
+					summary: String(fd.get('summary') || ''),
+					isNew: fd.get('isNew') === 'on',
+					isPinned: fd.get('isPinned') === 'on',
+					isPublished: fd.get('isPublished') === 'on'
+				};
+
+				const res = await fetch('/api/admin/notices', {
+					method: 'POST',
+					headers: { 'Content-Type': 'application/json' },
+					credentials: 'same-origin',
+					body: JSON.stringify(payload)
+				});
+				const data = await res.json();
+
+				if (!res.ok) {
+					showFeedback(data.error || 'Failed to publish notice.', true);
+					return;
+				}
+
+				createForm.reset();
+				showFeedback('Notice published successfully!');
+				loadNotices();
+			});
+
+			logoutBtn?.addEventListener('click', async () => {
+				await fetch('/api/admin/logout', { method: 'POST', credentials: 'same-origin' });
+				window.location.href = '/admin/login';
+			});
+
+			loadNotices();
+		</script>
+	</body>
+</html>

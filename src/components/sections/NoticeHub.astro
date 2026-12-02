@@ -1,0 +1,514 @@
+---
+import {
+	Megaphone,
+	Bell,
+	Info,
+	FileText,
+	ExternalLink,
+	Pin,
+	ChevronUp,
+	ChevronDown
+} from '@lucide/astro';
+import {
+	noticePanelsConfig,
+	getPublishedNotices,
+	formatNoticeDate,
+	type NoticeItem
+} from '../../data/announcements';
+
+interface PanelViewModel {
+	config: typeof noticePanelsConfig.spotlight;
+	items: NoticeItem[];
+	isPriority: boolean;
+}
+
+const { spotlight: spotlightItems, news: newsItems } = await getPublishedNotices();
+
+const panels: PanelViewModel[] = [
+	{
+		config: noticePanelsConfig.spotlight,
+		items: spotlightItems,
+		isPriority: true
+	},
+	{
+		config: noticePanelsConfig.news,
+		items: newsItems,
+		isPriority: false
+	}
+];
+---
+
+<section
+	id="notice-hub-section"
+	class="relative w-full py-7 sm:py-9 bg-pure-white border-b border-warm-sand text-charcoal overflow-hidden"
+	aria-labelledby="notice-hub-heading"
+>
+	<!-- Subtle Top Brand Accent Hairline -->
+	<div
+		class="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-brand-orange/45 to-transparent pointer-events-none"
+		aria-hidden="true"
+	/>
+
+	<div class="relative max-w-7xl mx-auto px-4 sm:px-6">
+		<!-- Compact Section Header -->
+		<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+			<div class="flex flex-wrap items-center gap-3">
+				<div
+					class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-warm-ivory border border-warm-sand text-[10px] font-bold uppercase tracking-wider text-charcoal"
+				>
+					<span class="relative flex h-2 w-2">
+						<span
+							class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-orange opacity-75"
+						/>
+						<span class="relative inline-flex rounded-full h-2 w-2 bg-brand-orange" />
+					</span>
+					<span>Campus Bulletin</span>
+				</div>
+				<h2
+					id="notice-hub-heading"
+					class="font-display text-xl sm:text-2xl text-charcoal leading-tight font-normal"
+				>
+					Spotlight &amp; <span class="italic text-brand-orange font-normal">Announcements</span>
+				</h2>
+			</div>
+
+			<p class="text-xs text-muted-text">
+				Hover any card to pause &amp; read, or use arrows to browse.
+			</p>
+		</div>
+
+		<!-- Dual Column Compact Grid: Spotlight (Left) & News & Announcements (Right) -->
+		<div class="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6">
+			{
+				panels.map(({ config, items, isPriority }) => {
+					const IconComponent = isPriority ? Megaphone : Bell;
+					return (
+						<article
+							class="notice-panel-card group flex flex-col"
+							data-panel-key={config.key}
+						>
+							{/* Panel Header Row */}
+							<div class="flex items-center justify-between gap-3 pb-2.5 border-b-2 border-charcoal/15 relative">
+								<div class="flex items-center gap-2">
+									<div
+										class={`w-8 h-8 rounded-lg flex items-center justify-center border shadow-xs transition-transform duration-300 group-hover:scale-105 ${
+											isPriority
+												? 'bg-brand-orange/15 border-brand-orange/35 text-brand-orange'
+												: 'bg-warm-ivory border-warm-sand text-charcoal'
+										}`}
+									>
+										<IconComponent class="w-4 h-4 stroke-[2.2]" />
+									</div>
+									<h3 class="font-display text-lg sm:text-xl text-charcoal tracking-tight font-normal">
+										{config.heading}
+									</h3>
+								</div>
+
+								<span
+									class={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border ${
+										isPriority
+											? 'bg-brand-orange/10 border-brand-orange/30 text-[#B8520D]'
+											: 'bg-warm-ivory border-warm-sand text-muted-text'
+									}`}
+								>
+									<span>{config.badgeLabel}</span>
+									{items.length > 0 && (
+										<span class="px-1.5 py-0.5 rounded-full bg-charcoal text-pure-white text-[10px]">
+											{items.length}
+										</span>
+									)}
+								</span>
+
+								{/* Animated Active Underline Accent */}
+								<span
+									class={`absolute bottom-[-2px] left-0 h-[2px] w-16 transition-all duration-300 group-hover:w-32 ${
+										isPriority ? 'bg-brand-orange' : 'bg-charcoal'
+									}`}
+									aria-hidden="true"
+								/>
+							</div>
+
+							{/* Compact Card Container */}
+							<div
+								class={`notice-ticker-box mt-3 rounded-xl border bg-warm-ivory/40 shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden ${
+									isPriority
+										? 'border-warm-sand hover:border-brand-orange/60'
+										: 'border-warm-sand hover:border-charcoal/35'
+								}`}
+								data-count={items.length}
+							>
+								{items.length === 0 ? (
+									<div class="flex items-center gap-4 px-5 py-7 bg-pure-white/60 min-h-[124px]">
+										<div class="notice-empty-icon shrink-0">
+											<div
+												class={`w-11 h-11 rounded-full flex items-center justify-center border shadow-xs bg-pure-white ${
+													isPriority ? 'border-brand-orange/30 text-brand-orange' : 'border-warm-sand text-muted-text'
+												}`}
+											>
+												<Info class="w-5 h-5 stroke-[1.8]" />
+											</div>
+										</div>
+										<div class="text-left">
+											<p class="font-interface font-semibold text-sm text-charcoal">
+												{config.emptyTitle}
+											</p>
+											<p class="text-xs text-muted-text mt-0.5 leading-relaxed">
+												{config.emptyDescription}
+											</p>
+										</div>
+									</div>
+								) : (
+									<div class="relative bg-pure-white/80">
+										{/* Fixed Compact One-by-One Viewport */}
+										<ul
+											class="notice-ticker-stage relative h-[132px] sm:h-[120px] overflow-hidden"
+											aria-label={`${config.heading} Ticker`}
+											aria-live="polite"
+										>
+											{items.map((item, idx) => {
+												const { day, monthYear } = formatNoticeDate(item.publishedAt);
+												const targetUrl = item.attachmentUrl || item.externalUrl;
+												return (
+													<li
+														class={`notice-ticker-slide absolute inset-0 px-4 py-3.5 flex items-center gap-3.5 transition-none ${
+															idx === 0
+																? 'z-10 opacity-100 pointer-events-auto'
+																: 'z-0 opacity-0 pointer-events-none'
+														}`}
+														data-slide-idx={idx}
+														aria-hidden={idx === 0 ? 'false' : 'true'}
+													>
+														{/* Left Brand Orange Vertical Accent */}
+														<span
+															class="w-1 self-stretch rounded-full bg-brand-orange shrink-0"
+															aria-hidden="true"
+														/>
+
+														{/* Compact Date Badge */}
+														<div class="shrink-0 w-12 rounded-lg bg-warm-ivory border border-warm-sand px-1.5 py-1.5 text-center">
+															<span class="block font-display text-base sm:text-lg text-charcoal leading-none font-bold">
+																{day}
+															</span>
+															<span class="block text-[9px] font-bold uppercase tracking-wider text-muted-text mt-1">
+																{monthYear}
+															</span>
+														</div>
+
+														{/* Single Active Notice Content */}
+														<div class="flex-1 min-w-0">
+															<div class="flex flex-wrap items-center gap-1.5 mb-1">
+																{item.isPinned && (
+																	<span class="inline-flex items-center gap-0.5 text-[10px] font-bold uppercase tracking-wider text-brand-orange">
+																		<Pin class="w-3 h-3" />
+																		<span>Pinned</span>
+																	</span>
+																)}
+																<span class="text-[10px] font-bold uppercase tracking-wider text-muted-text bg-warm-ivory px-1.5 py-0.5 rounded border border-warm-sand/70">
+																	{item.department}
+																</span>
+																{item.isNew && (
+																	<span class="px-1.5 py-0.5 rounded bg-brand-orange text-charcoal text-[9px] font-extrabold uppercase tracking-wider animate-pulse">
+																		New
+																	</span>
+																)}
+															</div>
+
+															<h4 class="font-interface font-semibold text-xs sm:text-sm text-charcoal leading-snug line-clamp-1">
+																{item.title}
+															</h4>
+
+															{item.summary && (
+																<p class="text-[11px] sm:text-xs text-muted-text mt-0.5 line-clamp-1 leading-relaxed">
+																	{item.summary}
+																</p>
+															)}
+														</div>
+
+														{/* PDF / Link CTA */}
+														{targetUrl && (
+															<a
+																href={targetUrl}
+																target="_blank"
+																rel="noopener noreferrer"
+																class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-warm-ivory hover:bg-brand-orange text-charcoal border border-warm-sand hover:border-brand-orange text-[11px] font-bold transition-colors duration-200"
+																aria-label={`View ${item.title}`}
+															>
+																{item.attachmentUrl ? (
+																	<FileText class="w-3.5 h-3.5" />
+																) : (
+																	<ExternalLink class="w-3.5 h-3.5" />
+																)}
+																<span class="hidden sm:inline">
+																	{item.attachmentUrl ? 'PDF' : 'Open'}
+																</span>
+															</a>
+														)}
+													</li>
+												);
+											})}
+										</ul>
+
+										{/* Subtle Animated Progress Bar */}
+										<div class="h-[2px] w-full bg-warm-sand/50 overflow-hidden" aria-hidden="true">
+											<div class="notice-ticker-progress h-full w-0 bg-brand-orange" />
+										</div>
+									</div>
+								)}
+
+								{/* Compact Footer Control Strip */}
+								<div class="px-4 py-2 bg-pure-white border-t border-warm-sand/80 flex items-center justify-between gap-2 text-[11px] text-muted-text">
+									<div class="flex items-center gap-2 truncate">
+										<span
+											class={`w-1.5 h-1.5 rounded-full shrink-0 ${
+												items.length > 0 ? 'bg-brand-orange animate-pulse' : 'bg-muted-text/50'
+											}`}
+										/>
+										<span class="notice-status-label font-medium truncate">
+											{items.length > 0
+												? `Update 1 of ${items.length} • Scrolling bottom-to-top`
+												: config.footerNote}
+										</span>
+									</div>
+
+									{items.length > 1 ? (
+										<div class="flex items-center gap-1 shrink-0">
+											<button
+												type="button"
+												class="notice-prev-btn w-6 h-6 rounded border border-warm-sand bg-warm-ivory hover:bg-brand-orange hover:border-brand-orange text-charcoal flex items-center justify-center transition-colors cursor-pointer"
+												aria-label={`Previous ${config.heading} notice`}
+												title="Previous notice"
+											>
+												<ChevronUp class="w-3.5 h-3.5" />
+											</button>
+											<button
+												type="button"
+												class="notice-next-btn w-6 h-6 rounded border border-warm-sand bg-warm-ivory hover:bg-brand-orange hover:border-brand-orange text-charcoal flex items-center justify-center transition-colors cursor-pointer"
+												aria-label={`Next ${config.heading} notice`}
+												title="Next notice"
+											>
+												<ChevronDown class="w-3.5 h-3.5" />
+											</button>
+										</div>
+									) : (
+										<span class="text-[10px] font-bold uppercase tracking-wider text-charcoal/60 shrink-0">
+											{items.length === 0 ? 'Standby' : '1 Active'}
+										</span>
+									)}
+								</div>
+							</div>
+						</article>
+					);
+				})
+			}
+		</div>
+	</div>
+</section>
+
+<script>
+	import { gsap } from 'gsap';
+	import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+	if (typeof window !== 'undefined') {
+		gsap.registerPlugin(ScrollTrigger);
+
+		const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		const noticeSection = document.getElementById('notice-hub-section');
+
+		if (noticeSection && !prefersReducedMotion) {
+			// Safe scroll-triggered vertical glide (opacity stays 1 so cards are never hidden)
+			gsap.fromTo(
+				'.notice-panel-card',
+				{ y: 16 },
+				{
+					scrollTrigger: {
+						trigger: '#notice-hub-section',
+						start: 'top 90%',
+						toggleActions: 'play none none none'
+					},
+					y: 0,
+					duration: 0.55,
+					stagger: 0.1,
+					ease: 'power2.out',
+					clearProps: 'transform'
+				}
+			);
+
+			// Gentle breathing float on empty-state icons
+			gsap.to('.notice-empty-icon', {
+				y: -3,
+				duration: 2.2,
+				repeat: -1,
+				yoyo: true,
+				ease: 'sine.inOut'
+			});
+		}
+
+		// One-by-One Bottom-to-Top Notification Ticker Controller (Unhurried Editorial Speed)
+		const tickerBoxes = document.querySelectorAll('.notice-ticker-box');
+		const HOLD_DURATION_MS = 5500; // Full 5.5s reading window per notice
+		const SLIDE_DURATION_S = 0.95; // Gentle 0.95s bottom-to-top glide
+
+		tickerBoxes.forEach((box, boxIdx) => {
+			const slides = Array.from(box.querySelectorAll('.notice-ticker-slide')) as HTMLElement[];
+			if (slides.length <= 1) return;
+
+			const statusLabel = box.querySelector('.notice-status-label');
+			const progressEl = box.querySelector('.notice-ticker-progress') as HTMLElement | null;
+			const prevBtn = box.querySelector('.notice-prev-btn');
+			const nextBtn = box.querySelector('.notice-next-btn');
+
+			let currentIndex = 0;
+			let isAnimating = false;
+			let isPaused = false;
+			let progressTween: gsap.core.Tween | null = null;
+			let timerId: number | null = null;
+
+			const updateStatus = (idx: number) => {
+				if (statusLabel) {
+					statusLabel.textContent = `Update ${idx + 1} of ${slides.length} • Scrolling bottom-to-top`;
+				}
+			};
+
+			const goToSlide = (
+				nextIdx: number,
+				direction: 'up' | 'down' = 'up',
+				onDone?: () => void
+			) => {
+				if (isAnimating || nextIdx === currentIndex) return;
+				isAnimating = true;
+
+				const currentSlide = slides[currentIndex];
+				const nextSlide = slides[nextIdx];
+
+				currentSlide.setAttribute('aria-hidden', 'true');
+				nextSlide.setAttribute('aria-hidden', 'false');
+
+				if (prefersReducedMotion) {
+					gsap.set(currentSlide, { opacity: 0, yPercent: 0, zIndex: 0, pointerEvents: 'none' });
+					gsap.set(nextSlide, { opacity: 1, yPercent: 0, zIndex: 10, pointerEvents: 'auto' });
+					currentIndex = nextIdx;
+					updateStatus(currentIndex);
+					isAnimating = false;
+					if (onDone) onDone();
+					return;
+				}
+
+				const exitY = direction === 'up' ? -100 : 100;
+				const enterFromY = direction === 'up' ? 100 : -100;
+
+				gsap.set(nextSlide, {
+					yPercent: enterFromY,
+					opacity: 0.35,
+					zIndex: 20,
+					pointerEvents: 'auto'
+				});
+				gsap.set(currentSlide, { zIndex: 10, pointerEvents: 'none' });
+
+				const tl = gsap.timeline({
+					onComplete: () => {
+						gsap.set(currentSlide, { zIndex: 0, opacity: 0 });
+						currentIndex = nextIdx;
+						updateStatus(currentIndex);
+						isAnimating = false;
+						if (onDone) onDone();
+					}
+				});
+
+				tl.to(
+					currentSlide,
+					{
+						yPercent: exitY,
+						opacity: 0,
+						duration: SLIDE_DURATION_S,
+						ease: 'power2.inOut'
+					},
+					0
+				).to(
+					nextSlide,
+					{
+						yPercent: 0,
+						opacity: 1,
+						duration: SLIDE_DURATION_S,
+						ease: 'power2.inOut'
+					},
+					0
+				);
+			};
+
+			const startCycle = () => {
+				if (timerId !== null) window.clearTimeout(timerId);
+				if (progressTween) progressTween.kill();
+
+				if (isPaused || prefersReducedMotion || document.visibilityState === 'hidden') return;
+
+				if (progressEl) {
+					gsap.set(progressEl, { width: '0%' });
+					progressTween = gsap.to(progressEl, {
+						width: '100%',
+						duration: HOLD_DURATION_MS / 1000,
+						ease: 'none'
+					});
+				}
+
+				timerId = window.setTimeout(() => {
+					const next = (currentIndex + 1) % slides.length;
+					goToSlide(next, 'up', () => {
+						if (!isPaused) startCycle();
+					});
+				}, HOLD_DURATION_MS);
+			};
+
+			const pauseCycle = () => {
+				isPaused = true;
+				if (timerId !== null) window.clearTimeout(timerId);
+				if (progressTween) progressTween.pause();
+			};
+
+			const resumeCycle = () => {
+				isPaused = false;
+				startCycle();
+			};
+
+			box.addEventListener('mouseenter', pauseCycle);
+			box.addEventListener('mouseleave', resumeCycle);
+			box.addEventListener('focusin', pauseCycle);
+			box.addEventListener('focusout', resumeCycle);
+
+			document.addEventListener('visibilitychange', () => {
+				if (document.visibilityState === 'hidden') {
+					if (timerId !== null) window.clearTimeout(timerId);
+					if (progressTween) progressTween.pause();
+				} else if (!isPaused) {
+					startCycle();
+				}
+			});
+
+			if (nextBtn) {
+				nextBtn.addEventListener('click', () => {
+					if (timerId !== null) window.clearTimeout(timerId);
+					if (progressTween) progressTween.kill();
+					const next = (currentIndex + 1) % slides.length;
+					goToSlide(next, 'up', () => {
+						if (!isPaused) startCycle();
+					});
+				});
+			}
+
+			if (prevBtn) {
+				prevBtn.addEventListener('click', () => {
+					if (timerId !== null) window.clearTimeout(timerId);
+					if (progressTween) progressTween.kill();
+					const prev = (currentIndex - 1 + slides.length) % slides.length;
+					goToSlide(prev, 'down', () => {
+						if (!isPaused) startCycle();
+					});
+				});
+			}
+
+			// Stagger second panel gently (+1.2s) so updates alternate cleanly
+			window.setTimeout(() => {
+				startCycle();
+			}, boxIdx * 1200);
+		});
+	}
+</script>
