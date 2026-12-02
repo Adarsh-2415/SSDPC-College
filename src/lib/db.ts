@@ -76,7 +76,7 @@ export async function ensureDatabaseSchema(): Promise<void> {
 		const password =
 			import.meta.env.ADMIN_BOOTSTRAP_PASSWORD || process.env.ADMIN_BOOTSTRAP_PASSWORD || '';
 
-		if (email && password.length >= 10) {
+		if (email && password.length >= 8) {
 			const passwordHash = hashPassword(password);
 			await db.execute('INSERT INTO admins (email, password_hash) VALUES (?, ?)', [
 				email,
