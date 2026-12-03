@@ -1,0 +1,385 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/ui/PageHeader.astro';
+
+const calendars = [
+  {
+    id: 'cal-2026-27',
+    badge: 'Latest · 2026–27',
+    title: 'Academic Calendar 2026–27',
+    subtitle: 'Official academic schedule, examination dates, and college holidays for session 2026–27.',
+    file: '/Academic-Calender-2026-27.pdf',
+    downloadName: 'Academic-Calendar-2026-27.pdf',
+  },
+  {
+    id: 'cal-2025-26',
+    badge: 'Session 2025–26',
+    title: 'Academic Calendar 2025–2026',
+    subtitle: 'Official academic schedule, examination dates, and college holidays for session 2025–2026.',
+    file: '/Academic-Calendar-2025-2026.pdf',
+    downloadName: 'Academic-Calendar-2025-2026.pdf',
+  },
+];
+---
+
+<BaseLayout
+  title="Academic Calendar"
+  description="View and download the official Academic Calendars for 2026–27 and 2025–2026 at S.S.D.P.C. Girls P.G. College, Roorkee."
+>
+  <PageHeader
+    title="Academic Calendar"
+    eyebrow="Academics"
+    subtitle="Official academic schedules, examination timelines, and college holidays."
+    breadcrumbs={[
+      { label: 'Academics', href: '/academics/courses-offered' },
+      { label: 'Academic Calendar' },
+    ]}
+  />
+
+  <section class="py-14 md:py-20 bg-warm-ivory">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      {calendars.map((cal, index) => (
+        <div
+          id={cal.id}
+          class="pdf-viewer-card bg-white rounded-3xl border border-warm-sand shadow-sm overflow-hidden"
+          data-pdf-url={cal.file}
+          data-viewer-id={cal.id}
+        >
+          <!-- Card Header -->
+          <div class="bg-charcoal px-6 sm:px-8 py-5 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-[0.18em] text-brand-orange block mb-1">
+                {index === 0 ? '01 · Current Session' : '02 · Previous Session'}
+              </span>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">
+                {cal.title}
+              </h2>
+              <p class="text-xs sm:text-sm text-white/70 mt-1">{cal.subtitle}</p>
+            </div>
+            <span class="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-semibold bg-brand-orange/20 text-brand-orange border border-brand-orange/30">
+              {cal.badge}
+            </span>
+          </div>
+
+          <!-- PDF Toolbar -->
+          <div class="bg-[#222222] text-white px-4 sm:px-6 py-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+            <!-- Page Navigation -->
+            <div class="flex items-center gap-1.5 sm:gap-2">
+              <button
+                type="button"
+                data-action="prev"
+                class="p-2 rounded-lg bg-white/10 hover:bg-brand-orange text-white transition-colors disabled:opacity-40 disabled:pointer-events-none cursor-pointer"
+                title="Previous Page"
+                aria-label="Previous Page"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                </svg>
+              </button>
+
+              <div class="flex items-center gap-1.5 text-xs sm:text-sm bg-white/10 rounded-lg px-2.5 py-1.5">
+                <span>Page</span>
+                <input
+                  type="number"
+                  min="1"
+                  value="1"
+                  data-role="page-input"
+                  class="w-11 bg-charcoal text-white text-center rounded border border-white/20 py-0.5 text-xs sm:text-sm focus:outline-none focus:border-brand-orange"
+                  aria-label="Current Page"
+                />
+                <span class="text-white/70">of <strong data-role="page-count" class="text-white">—</strong></span>
+              </div>
+
+              <button
+                type="button"
+                data-action="next"
+                class="p-2 rounded-lg bg-white/10 hover:bg-brand-orange text-white transition-colors disabled:opacity-40 disabled:pointer-events-none cursor-pointer"
+                title="Next Page"
+                aria-label="Next Page"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+
+            <!-- Zoom & View Controls -->
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+              <button
+                type="button"
+                data-action="zoom-out"
+                class="p-2 rounded-lg bg-white/10 hover:bg-brand-orange text-white transition-colors cursor-pointer"
+                title="Zoom Out"
+                aria-label="Zoom Out"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM13 10H7" />
+                </svg>
+              </button>
+
+              <span data-role="zoom-label" class="text-xs sm:text-sm font-semibold px-2 min-w-[3.2rem] text-center">
+                100%
+              </span>
+
+              <button
+                type="button"
+                data-action="zoom-in"
+                class="p-2 rounded-lg bg-white/10 hover:bg-brand-orange text-white transition-colors cursor-pointer"
+                title="Zoom In"
+                aria-label="Zoom In"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7" />
+                </svg>
+              </button>
+
+              <button
+                type="button"
+                data-action="fit-width"
+                class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-brand-orange text-xs font-medium text-white transition-colors cursor-pointer"
+                title="Fit to Width"
+              >
+                Fit Width
+              </button>
+
+              <button
+                type="button"
+                data-action="rotate"
+                class="p-2 rounded-lg bg-white/10 hover:bg-brand-orange text-white transition-colors cursor-pointer"
+                title="Rotate 90°"
+                aria-label="Rotate 90 degrees"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+              </button>
+
+              <button
+                type="button"
+                data-action="fullscreen"
+                class="p-2 rounded-lg bg-white/10 hover:bg-brand-orange text-white transition-colors cursor-pointer"
+                title="Toggle Fullscreen"
+                aria-label="Toggle Fullscreen"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+                </svg>
+              </button>
+
+              <button
+                type="button"
+                data-action="print"
+                class="p-2 rounded-lg bg-white/10 hover:bg-brand-orange text-white transition-colors cursor-pointer"
+                title="Print PDF"
+                aria-label="Print PDF"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+                </svg>
+              </button>
+
+              <a
+                href={cal.file}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-colors"
+                title="Open in New Tab"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+                <span>Open in New Tab</span>
+              </a>
+
+              <a
+                href={cal.file}
+                download={cal.downloadName}
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-orange hover:bg-[#e07222] text-white text-xs font-semibold transition-colors"
+                title="Download PDF"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+                <span>Download</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- PDF Canvas Viewport -->
+          <div
+            data-role="viewport"
+            class="relative bg-[#333333] overflow-auto h-[680px] sm:h-[780px] flex justify-center items-start p-4 sm:p-6"
+          >
+            <div data-role="loading" class="text-white/80 text-sm py-20 flex flex-col items-center gap-3">
+              <div class="w-8 h-8 border-2 border-brand-orange border-t-transparent rounded-full animate-spin"></div>
+              <span>Loading {cal.title}...</span>
+            </div>
+            <canvas data-role="canvas" class="hidden shadow-2xl bg-white rounded-sm max-w-none"></canvas>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script is:inline>
+  (function () {
+    const pdfjsLib = window.pdfjsLib;
+    if (!pdfjsLib) return;
+
+    pdfjsLib.GlobalWorkerOptions.workerSrc =
+      'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+    const cards = document.querySelectorAll('.pdf-viewer-card');
+
+    cards.forEach((card) => {
+      const url = card.getAttribute('data-pdf-url');
+      const viewport = card.querySelector('[data-role="viewport"]');
+      const canvas = card.querySelector('[data-role="canvas"]');
+      const loadingEl = card.querySelector('[data-role="loading"]');
+      const pageInput = card.querySelector('[data-role="page-input"]');
+      const pageCountEl = card.querySelector('[data-role="page-count"]');
+      const zoomLabel = card.querySelector('[data-role="zoom-label"]');
+
+      const prevBtn = card.querySelector('[data-action="prev"]');
+      const nextBtn = card.querySelector('[data-action="next"]');
+      const zoomInBtn = card.querySelector('[data-action="zoom-in"]');
+      const zoomOutBtn = card.querySelector('[data-action="zoom-out"]');
+      const fitWidthBtn = card.querySelector('[data-action="fit-width"]');
+      const rotateBtn = card.querySelector('[data-action="rotate"]');
+      const fullscreenBtn = card.querySelector('[data-action="fullscreen"]');
+      const printBtn = card.querySelector('[data-action="print"]');
+
+      const ctx = canvas.getContext('2d');
+      let pdfDoc = null;
+      let pageNum = 1;
+      let scale = 1.0;
+      let rotation = 0;
+      let renderTask = null;
+
+      function updateNavButtons() {
+        if (!pdfDoc) return;
+        prevBtn.disabled = pageNum <= 1;
+        nextBtn.disabled = pageNum >= pdfDoc.numPages;
+        pageInput.value = String(pageNum);
+        pageInput.max = String(pdfDoc.numPages);
+        zoomLabel.textContent = Math.round(scale * 100) + '%';
+      }
+
+      async function renderPage(num) {
+        if (!pdfDoc) return;
+        if (renderTask) {
+          try {
+            renderTask.cancel();
+          } catch (_) {}
+        }
+
+        const page = await pdfDoc.getPage(num);
+        const unscaledViewport = page.getViewport({ scale: 1, rotation });
+        const dpr = window.devicePixelRatio || 1;
+        const pageViewport = page.getViewport({ scale: scale * dpr, rotation });
+
+        canvas.width = Math.floor(pageViewport.width);
+        canvas.height = Math.floor(pageViewport.height);
+        canvas.style.width = Math.floor(unscaledViewport.width * scale) + 'px';
+        canvas.style.height = Math.floor(unscaledViewport.height * scale) + 'px';
+
+        renderTask = page.render({
+          canvasContext: ctx,
+          viewport: pageViewport,
+        });
+
+        try {
+          await renderTask.promise;
+          loadingEl.classList.add('hidden');
+          canvas.classList.remove('hidden');
+          updateNavButtons();
+        } catch (err) {
+          if (err && err.name !== 'RenderingCancelledException') {
+            console.error('PDF render error:', err);
+          }
+        }
+      }
+
+      async function fitToWidth() {
+        if (!pdfDoc) return;
+        const page = await pdfDoc.getPage(pageNum);
+        const unscaledViewport = page.getViewport({ scale: 1, rotation });
+        const availableWidth = Math.max(viewport.clientWidth - 48, 300);
+        scale = Math.min(Math.max(availableWidth / unscaledViewport.width, 0.5), 2.5);
+        renderPage(pageNum);
+      }
+
+      pdfjsLib
+        .getDocument(url)
+        .promise.then((doc) => {
+          pdfDoc = doc;
+          pageCountEl.textContent = String(pdfDoc.numPages);
+          fitToWidth();
+        })
+        .catch((err) => {
+          console.error('Failed to load PDF:', err);
+          loadingEl.innerHTML =
+            '<p class="text-red-300 text-sm">Unable to render PDF inline. Use the Download button above.</p>';
+        });
+
+      prevBtn.addEventListener('click', () => {
+        if (pageNum <= 1) return;
+        pageNum--;
+        renderPage(pageNum);
+      });
+
+      nextBtn.addEventListener('click', () => {
+        if (!pdfDoc || pageNum >= pdfDoc.numPages) return;
+        pageNum++;
+        renderPage(pageNum);
+      });
+
+      pageInput.addEventListener('change', () => {
+        if (!pdfDoc) return;
+        const val = parseInt(pageInput.value, 10);
+        if (!isNaN(val) && val >= 1 && val <= pdfDoc.numPages) {
+          pageNum = val;
+          renderPage(pageNum);
+        } else {
+          pageInput.value = String(pageNum);
+        }
+      });
+
+      zoomInBtn.addEventListener('click', () => {
+        scale = Math.min(scale + 0.2, 3.0);
+        renderPage(pageNum);
+      });
+
+      zoomOutBtn.addEventListener('click', () => {
+        scale = Math.max(scale - 0.2, 0.4);
+        renderPage(pageNum);
+      });
+
+      fitWidthBtn.addEventListener('click', fitToWidth);
+
+      rotateBtn.addEventListener('click', () => {
+        rotation = (rotation + 90) % 360;
+        renderPage(pageNum);
+      });
+
+      fullscreenBtn.addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+          card.requestFullscreen?.();
+        } else {
+          document.exitFullscreen?.();
+        }
+      });
+
+      printBtn.addEventListener('click', () => {
+        const printWin = window.open(url, '_blank');
+        if (printWin) {
+          printWin.addEventListener('load', () => {
+            printWin.print();
+          });
+        }
+      });
+    });
+  })();
+</script>

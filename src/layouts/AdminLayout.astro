@@ -1,0 +1,232 @@
+---
+import '../styles/global.css';
+
+interface Props {
+	title: string;
+	activeNav: 'dashboard' | 'news-spotlight' | 'change-password';
+}
+
+const { title, activeNav } = Astro.props;
+const adminEmail = Astro.locals.admin?.email ?? 'Admin';
+
+const navItems = [
+	{
+		id: 'dashboard',
+		label: 'Dashboard',
+		href: '/admin',
+		icon: 'M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6',
+	},
+	{
+		id: 'news-spotlight',
+		label: 'Manage News & Spotlight',
+		href: '/admin/news-spotlight',
+		icon: 'M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z',
+	},
+	{
+		id: 'change-password',
+		label: 'Change Password',
+		href: '/admin/change-password',
+		icon: 'M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z',
+	},
+] as const;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta name="robots" content="noindex, nofollow" />
+		<title>{title} | Admin Panel — S.S.D.P.C. Girls P.G. College</title>
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+	</head>
+	<body class="bg-warm-ivory text-charcoal antialiased min-h-screen flex">
+		<!-- Mobile Backdrop -->
+		<div
+			id="admin-sidebar-backdrop"
+			class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden"
+			aria-hidden="true"
+		></div>
+
+		<!-- Sidebar -->
+		<aside
+			id="admin-sidebar"
+			class="fixed inset-y-0 left-0 z-50 w-72 bg-charcoal text-white flex flex-col transform -translate-x-full lg:translate-x-0 lg:static lg:inset-auto transition-transform duration-200 ease-out shrink-0"
+		>
+			<!-- Brand Header -->
+			<div class="px-6 py-5 border-b border-white/10 flex items-center justify-between">
+				<a href="/admin" class="flex items-center gap-3">
+					<div class="w-10 h-10 rounded-xl bg-brand-orange flex items-center justify-center text-white font-display font-bold text-lg shrink-0">
+						S
+					</div>
+					<div>
+						<p class="font-display font-bold text-base leading-tight text-white">S.S.D.P.C. Admin</p>
+						<p class="text-[11px] uppercase tracking-[0.16em] text-white/60">Control Panel</p>
+					</div>
+				</a>
+				<button
+					type="button"
+					id="admin-sidebar-close"
+					class="lg:hidden p-1.5 rounded-lg text-white/70 hover:text-white hover:bg-white/10"
+					aria-label="Close sidebar"
+				>
+					<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+					</svg>
+				</button>
+			</div>
+
+			<!-- Navigation -->
+			<nav class="flex-1 px-4 py-6 space-y-1.5 overflow-y-auto" aria-label="Admin Navigation">
+				<p class="px-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-white/40 mb-3">
+					Menu
+				</p>
+				{navItems.map((item) => {
+					const isActive = activeNav === item.id;
+					return (
+						<a
+							href={item.href}
+							class={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+								isActive
+									? 'bg-brand-orange text-white shadow-sm'
+									: 'text-white/75 hover:text-white hover:bg-white/10'
+							}`}
+						>
+							<svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d={item.icon} />
+							</svg>
+							<span>{item.label}</span>
+						</a>
+					);
+				})}
+			</nav>
+
+			<!-- Sidebar Footer: Logout -->
+			<div class="p-4 border-t border-white/10 space-y-3">
+				<div class="px-3 py-2 rounded-xl bg-white/5">
+					<p class="text-[11px] uppercase tracking-wider text-white/50">Signed in as</p>
+					<p class="text-xs font-medium text-white truncate mt-0.5">{adminEmail}</p>
+				</div>
+				<button
+					type="button"
+					id="admin-logout-btn"
+					class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-red-600 text-white text-sm font-semibold transition-colors cursor-pointer"
+				>
+					<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+					</svg>
+					<span>Log Out</span>
+				</button>
+			</div>
+		</aside>
+
+		<!-- Main Content Area -->
+		<div class="flex-1 flex flex-col min-w-0">
+			<!-- Top Bar -->
+			<header class="bg-white border-b border-warm-sand px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 sticky top-0 z-30">
+				<div class="flex items-center gap-3">
+					<button
+						type="button"
+						id="admin-sidebar-open"
+						class="lg:hidden p-2 rounded-xl border border-warm-sand text-charcoal hover:bg-warm-ivory"
+						aria-label="Open sidebar"
+					>
+						<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+						</svg>
+					</button>
+					<h1 class="font-display text-lg sm:text-xl font-bold text-charcoal truncate">{title}</h1>
+				</div>
+
+				<div class="flex items-center gap-3">
+					<span class="hidden md:inline-flex items-center px-3 py-1 rounded-lg bg-warm-ivory text-xs font-semibold text-charcoal border border-warm-sand">
+						Welcome, Admin
+					</span>
+					<span id="admin-live-clock" class="hidden sm:inline-flex items-center px-3 py-1 rounded-lg bg-warm-ivory/70 text-xs font-medium text-muted-text border border-warm-sand">
+						—
+					</span>
+					<a
+						href="/"
+						target="_blank"
+						rel="noopener noreferrer"
+						class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border border-warm-sand text-xs sm:text-sm font-semibold text-charcoal hover:border-brand-orange hover:text-brand-orange transition-colors"
+					>
+						<span>View Live Site</span>
+						<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+						</svg>
+					</a>
+					<button
+						type="button"
+						id="admin-topbar-logout-btn"
+						class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+					>
+						<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+						</svg>
+						<span>Log Out</span>
+					</button>
+				</div>
+			</header>
+
+			<!-- Page Content -->
+			<main class="flex-1 p-4 sm:p-6 lg:p-8">
+				<slot />
+			</main>
+		</div>
+
+		<script is:inline>
+			(function () {
+				const sidebar = document.getElementById('admin-sidebar');
+				const backdrop = document.getElementById('admin-sidebar-backdrop');
+				const openBtn = document.getElementById('admin-sidebar-open');
+				const closeBtn = document.getElementById('admin-sidebar-close');
+				const logoutBtn = document.getElementById('admin-logout-btn');
+				const topbarLogoutBtn = document.getElementById('admin-topbar-logout-btn');
+				const liveClockEl = document.getElementById('admin-live-clock');
+
+				function updateClock() {
+					if (!liveClockEl) return;
+					const now = new Date();
+					liveClockEl.textContent = now.toLocaleString('en-IN', {
+						day: '2-digit',
+						month: 'short',
+						year: 'numeric',
+						hour: '2-digit',
+						minute: '2-digit',
+						second: '2-digit',
+						hour12: true,
+					});
+				}
+				updateClock();
+				setInterval(updateClock, 1000);
+
+				async function handleLogout(btn) {
+					if (btn) btn.disabled = true;
+					try {
+						await fetch('/api/admin/logout', { method: 'POST' });
+					} finally {
+						window.location.href = '/admin/login';
+					}
+				}
+
+				function openSidebar() {
+					sidebar?.classList.remove('-translate-x-full');
+					backdrop?.classList.remove('hidden');
+				}
+
+				function closeSidebar() {
+					sidebar?.classList.add('-translate-x-full');
+					backdrop?.classList.add('hidden');
+				}
+
+				openBtn?.addEventListener('click', openSidebar);
+				closeBtn?.addEventListener('click', closeSidebar);
+				backdrop?.addEventListener('click', closeSidebar);
+
+				logoutBtn?.addEventListener('click', () => handleLogout(logoutBtn));
+				topbarLogoutBtn?.addEventListener('click', () => handleLogout(topbarLogoutBtn));
+			})();
+		</script>
+	</body>
+</html>

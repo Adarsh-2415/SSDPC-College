@@ -1,0 +1,241 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/ui/PageHeader.astro';
+
+const baCourses = [
+  { sno: 1, subject: 'Hindi Literature', seats: 120 },
+  { sno: 2, subject: 'English Literature', seats: 120 },
+  { sno: 3, subject: 'Sanskrit', seats: 60 },
+  { sno: 4, subject: 'Sociology', seats: 120 },
+  { sno: 5, subject: 'Drawing', seats: 120 },
+  { sno: 6, subject: 'Political Science', seats: 120 },
+  { sno: 7, subject: 'Economics', seats: 60 },
+];
+
+const maCourses = [
+  { sno: 1, subject: 'Drawing & Painting', seats: 30 },
+  { sno: 2, subject: 'Political Science', seats: 30 },
+];
+
+const bscMathsGroup = [
+  { sno: 1, subject: 'Physics, Chemistry, Maths', seats: 60 },
+  { sno: 2, subject: 'Physics, Computer Science, Maths', seats: 30 },
+];
+
+const bscBiologyGroup = [
+  { sno: 1, subject: 'Botany, Zoology, Chemistry', seats: 60 },
+  { sno: 2, subject: 'Botany, Zoology, Micro Biology', seats: 30 },
+];
+---
+
+<BaseLayout
+  title="Courses Offered"
+  description="Academic programmes, subject combinations, and sanctioned seat intake at S.S.D.P.C. Girls P.G. College, Roorkee — B.A., M.A. (SFS), and B.Sc. (SFS)."
+>
+  <PageHeader
+    title="Courses Offered"
+    eyebrow="Academics"
+    subtitle="Undergraduate and postgraduate programmes with subject combinations and sanctioned seat intake."
+    breadcrumbs={[
+      { label: 'Academics', href: '/academics/courses-offered' },
+      { label: 'Courses Offered' },
+    ]}
+  />
+
+  <section class="py-14 md:py-20 bg-warm-ivory">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+
+      <!-- B.A. (3 Years Course) -->
+      <div class="course-section bg-white rounded-3xl border border-warm-sand shadow-sm overflow-hidden">
+        <div class="bg-charcoal px-6 sm:px-8 py-6 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-[0.18em] text-brand-orange block mb-1">
+              Undergraduate Programme
+            </span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">
+              B.A. (3 Years Course)
+            </h2>
+          </div>
+          <span class="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-white border border-white/15">
+            7 Subjects
+          </span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-warm-ivory/70 border-b border-warm-sand text-xs font-semibold uppercase tracking-wider text-muted-text">
+                <th class="py-3.5 px-6 w-20">S.No.</th>
+                <th class="py-3.5 px-6">Subject</th>
+                <th class="py-3.5 px-6 text-right">Total Seats</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-warm-sand/70 text-sm sm:text-base">
+              {baCourses.map((item) => (
+                <tr class="hover:bg-warm-ivory/40 transition-colors">
+                  <td class="py-4 px-6 font-medium text-muted-text">{item.sno}.</td>
+                  <td class="py-4 px-6 font-semibold text-charcoal">{item.subject}</td>
+                  <td class="py-4 px-6 text-right">
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs sm:text-sm font-semibold bg-brand-orange/10 text-brand-orange">
+                      {item.seats}
+                    </span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- M.A (2 Years Semester Course) Self Finance Scheme -->
+      <div class="course-section bg-white rounded-3xl border border-warm-sand shadow-sm overflow-hidden">
+        <div class="bg-charcoal px-6 sm:px-8 py-6 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-[0.18em] text-brand-orange block mb-1">
+              Postgraduate Programme · Self Finance Scheme
+            </span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">
+              M.A (2 Years Semester Course)
+            </h2>
+          </div>
+          <span class="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-semibold bg-brand-orange/20 text-brand-orange border border-brand-orange/30">
+            Self Finance Scheme
+          </span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-warm-ivory/70 border-b border-warm-sand text-xs font-semibold uppercase tracking-wider text-muted-text">
+                <th class="py-3.5 px-6 w-20">S.No.</th>
+                <th class="py-3.5 px-6">Subject</th>
+                <th class="py-3.5 px-6 text-right">Total Seats</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-warm-sand/70 text-sm sm:text-base">
+              {maCourses.map((item) => (
+                <tr class="hover:bg-warm-ivory/40 transition-colors">
+                  <td class="py-4 px-6 font-medium text-muted-text">{item.sno}.</td>
+                  <td class="py-4 px-6 font-semibold text-charcoal">{item.subject}</td>
+                  <td class="py-4 px-6 text-right">
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs sm:text-sm font-semibold bg-brand-orange/10 text-brand-orange">
+                      Total seats - {item.seats}
+                    </span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- B.SC. (3 Years Course) Self Finance Scheme -->
+      <div class="course-section bg-white rounded-3xl border border-warm-sand shadow-sm overflow-hidden">
+        <div class="bg-charcoal px-6 sm:px-8 py-6 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-[0.18em] text-brand-orange block mb-1">
+              Undergraduate Science · Self Finance Scheme
+            </span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">
+              B.Sc. (3 Years Course)
+            </h2>
+          </div>
+          <span class="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-semibold bg-brand-orange/20 text-brand-orange border border-brand-orange/30">
+            Self Finance Scheme
+          </span>
+        </div>
+
+        <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Maths Group -->
+          <div class="rounded-2xl border border-warm-sand bg-warm-ivory/40 overflow-hidden">
+            <div class="px-5 py-4 bg-white border-b border-warm-sand flex items-center justify-between">
+              <h3 class="font-display text-lg font-bold text-charcoal">Maths Group</h3>
+              <span class="text-xs font-semibold uppercase tracking-wider text-brand-orange">2 Combinations</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-warm-sand text-xs font-semibold uppercase tracking-wider text-muted-text">
+                    <th class="py-3 px-5 w-16">S.No.</th>
+                    <th class="py-3 px-5">Subjects</th>
+                    <th class="py-3 px-5 text-right">Seats</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-warm-sand/70 text-sm">
+                  {bscMathsGroup.map((item) => (
+                    <tr class="bg-white/60 hover:bg-white transition-colors">
+                      <td class="py-3.5 px-5 font-medium text-muted-text">{item.sno}.</td>
+                      <td class="py-3.5 px-5 font-semibold text-charcoal">{item.subject}</td>
+                      <td class="py-3.5 px-5 text-right whitespace-nowrap">
+                        <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-brand-orange/10 text-brand-orange">
+                          Total seats - {item.seats}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Biology Group -->
+          <div class="rounded-2xl border border-warm-sand bg-warm-ivory/40 overflow-hidden">
+            <div class="px-5 py-4 bg-white border-b border-warm-sand flex items-center justify-between">
+              <h3 class="font-display text-lg font-bold text-charcoal">Biology Group</h3>
+              <span class="text-xs font-semibold uppercase tracking-wider text-brand-orange">2 Combinations</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-warm-sand text-xs font-semibold uppercase tracking-wider text-muted-text">
+                    <th class="py-3 px-5 w-16">S.No.</th>
+                    <th class="py-3 px-5">Subjects</th>
+                    <th class="py-3 px-5 text-right">Seats</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-warm-sand/70 text-sm">
+                  {bscBiologyGroup.map((item) => (
+                    <tr class="bg-white/60 hover:bg-white transition-colors">
+                      <td class="py-3.5 px-5 font-medium text-muted-text">{item.sno}.</td>
+                      <td class="py-3.5 px-5 font-semibold text-charcoal">{item.subject}</td>
+                      <td class="py-3.5 px-5 text-right whitespace-nowrap">
+                        <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-brand-orange/10 text-brand-orange">
+                          Total seats - {item.seats}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!prefersReducedMotion) {
+    gsap.utils.toArray<HTMLElement>('.course-section').forEach((section) => {
+      gsap.from(section, {
+        y: 22,
+        duration: 0.6,
+        ease: 'power2.out',
+        clearProps: 'transform',
+        scrollTrigger: {
+          trigger: section,
+          start: 'top 88%',
+          once: true,
+        },
+      });
+    });
+  }
+</script>

@@ -167,7 +167,17 @@ const panels: PanelViewModel[] = [
 										>
 											{items.map((item, idx) => {
 												const { day, monthYear } = formatNoticeDate(item.publishedAt);
-												const targetUrl = item.attachmentUrl || item.externalUrl;
+												let attachments: { name: string; url: string }[] = [];
+												const rawAtt = typeof item.attachmentUrl === 'string' ? item.attachmentUrl.trim() : '';
+												if (rawAtt.startsWith('[')) {
+													try {
+														attachments = JSON.parse(rawAtt);
+													} catch {
+														attachments = [];
+													}
+												} else if (rawAtt) {
+													attachments = [{ name: rawAtt.split('/').pop() || 'Document', url: rawAtt }];
+												}
 												return (
 													<li
 														class={`notice-ticker-slide absolute inset-0 px-4 py-3.5 flex items-center gap-3.5 transition-none ${
@@ -225,24 +235,33 @@ const panels: PanelViewModel[] = [
 														</div>
 
 														{/* PDF / Link CTA */}
-														{targetUrl && (
-															<a
-																href={targetUrl}
-																target="_blank"
-																rel="noopener noreferrer"
-																class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-warm-ivory hover:bg-brand-orange text-charcoal border border-warm-sand hover:border-brand-orange text-[11px] font-bold transition-colors duration-200"
-																aria-label={`View ${item.title}`}
-															>
-																{item.attachmentUrl ? (
+														{/* Action Icons: Uploaded Documents + External Link */}
+														<div class="shrink-0 flex items-center gap-1.5">
+															{attachments.map((att) => (
+																<a
+																	href={att.url}
+																	target="_blank"
+																	rel="noopener noreferrer"
+																	title={att.name}
+																	class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-warm-ivory hover:bg-brand-orange text-charcoal border border-warm-sand hover:border-brand-orange text-[11px] font-bold transition-colors duration-200"
+																	aria-label={`Open ${att.name}`}
+																>
 																	<FileText class="w-3.5 h-3.5" />
-																) : (
+																</a>
+															))}
+															{item.externalUrl && (
+																<a
+																	href={item.externalUrl}
+																	target="_blank"
+																	rel="noopener noreferrer"
+																	class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-warm-ivory hover:bg-brand-orange text-charcoal border border-warm-sand hover:border-brand-orange text-[11px] font-bold transition-colors duration-200"
+																	aria-label={`View ${item.title}`}
+																>
 																	<ExternalLink class="w-3.5 h-3.5" />
-																)}
-																<span class="hidden sm:inline">
-																	{item.attachmentUrl ? 'PDF' : 'Open'}
-																</span>
-															</a>
-														)}
+																	<span class="hidden sm:inline">Open</span>
+																</a>
+															)}
+														</div>
 													</li>
 												);
 											})}

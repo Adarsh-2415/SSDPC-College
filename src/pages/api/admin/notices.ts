@@ -28,12 +28,26 @@ export const GET: APIRoute = async ({ locals }) => {
 			ORDER BY is_pinned DESC, published_at DESC, id DESC`
 		);
 
-		const notices = rows.map((r) => ({
-			...r,
-			isNew: Boolean(r.isNew),
-			isPinned: Boolean(r.isPinned),
-			isPublished: Boolean(r.isPublished)
-		}));
+		const notices = rows.map((r) => {
+			let attachments: { name: string; url: string }[] = [];
+			const rawAtt = typeof r.attachmentUrl === 'string' ? r.attachmentUrl : '';
+			if (rawAtt.startsWith('[')) {
+				try {
+					attachments = JSON.parse(rawAtt);
+				} catch {
+					attachments = [];
+				}
+			} else if (rawAtt) {
+				attachments = [{ name: rawAtt.split('/').pop() || 'Document', url: rawAtt }];
+			}
+			return {
+				...r,
+				attachments,
+				isNew: Boolean(r.isNew),
+				isPinned: Boolean(r.isPinned),
+				isPublished: Boolean(r.isPublished)
+			};
+		});
 
 		return json({ notices }, 200);
 	} catch {
@@ -57,6 +71,12 @@ export const POST: APIRoute = async ({ request, locals }) => {
 	}
 
 	const d = parsed.data;
+	const publishedAt = d.publishedAt || new Date().toISOString().slice(0, 10);
+	const serializedAttachment =
+		d.attachments && d.attachments.length > 0
+			? JSON.stringify(d.attachments)
+			: d.attachmentUrl || null;
+
 	try {
 		await ensureDatabaseSchema();
 		const db = getDbPool();
@@ -65,12 +85,12 @@ export const POST: APIRoute = async ({ request, locals }) => {
 				(title, category, department, summary, published_at, attachment_url, external_url, is_new, is_pinned, is_published)
 			VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
 			[
-				d.title,
+				d.title || 'Untitled Notice',
 				d.category,
-				d.department,
+				d.department || 'General',
 				d.summary || null,
-				d.publishedAt,
-				d.attachmentUrl || null,
+				publishedAt,
+				serializedAttachment,
 				d.externalUrl || null,
 				d.isNew ? 1 : 0,
 				d.isPinned ? 1 : 0,

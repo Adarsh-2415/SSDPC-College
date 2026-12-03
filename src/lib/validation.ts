@@ -28,15 +28,25 @@ export const loginSchema = z.object({
 	password: z.string().min(1, 'Password is required').max(200)
 });
 
+export const attachmentItemSchema = z.object({
+	name: z.string().trim().min(1).max(255),
+	url: z.string().trim().min(1).max(500).refine(isSafeUrl, {
+		message: 'Invalid attachment URL'
+	})
+});
+
 export const noticeCreateSchema = z.object({
-	title: z.string().trim().min(3, 'Title must be at least 3 characters').max(300),
-	category: z.enum(['spotlight', 'news']),
-	department: z.string().trim().min(2, 'Department is required').max(120),
+	title: z.string().trim().max(300).optional().default(''),
+	category: z.enum(['spotlight', 'news']).optional().default('spotlight'),
+	department: z.string().trim().max(120).optional().default(''),
 	summary: z.string().trim().max(1000).optional().or(z.literal('')),
 	publishedAt: z
 		.string()
-		.regex(/^\d{4}-\d{2}-\d{2}$/, 'Date must be in YYYY-MM-DD format'),
+		.regex(/^\d{4}-\d{2}-\d{2}$/, 'Date must be in YYYY-MM-DD format')
+		.optional()
+		.or(z.literal('')),
 	attachmentUrl: safeOptionalUrlSchema,
+	attachments: z.array(attachmentItemSchema).max(10).optional().default([]),
 	externalUrl: safeOptionalUrlSchema,
 	isNew: z.boolean().optional().default(true),
 	isPinned: z.boolean().optional().default(false),

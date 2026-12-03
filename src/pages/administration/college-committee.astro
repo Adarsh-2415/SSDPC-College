@@ -1,0 +1,166 @@
+---
+import {
+	ArrowLeft,
+	ArrowRight,
+	Download,
+	ExternalLink,
+	RotateCcw,
+	ZoomIn,
+	ZoomOut
+} from '@lucide/astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/ui/PageHeader.astro';
+
+const imageUrl = '/College%20Level%20Committee.jpeg';
+---
+
+<BaseLayout
+	title="College Level Committee | S.S.D.P.C. Girls P.G. College, Roorkee"
+	description="Official College Level Committee list of S.S.D.P.C. Girls P.G. College, Roorkee."
+>
+	<PageHeader
+		title="College Level Committee"
+		eyebrow="Administration • Institutional Committees"
+		subtitle="Official College Level Committee roster — zoom, inspect, open in a new tab, or download below."
+		breadcrumbs={[
+			{ label: 'Administration', href: '/administration/vision-mission' },
+			{ label: 'College Level Committee' }
+		]}
+	/>
+
+	<main class="flex-1 w-full py-12 sm:py-16">
+		<div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
+			<!-- Interactive Document Viewer Card -->
+			<section class="bg-pure-white border border-warm-sand rounded-2xl shadow-sm overflow-hidden">
+				<!-- Top Control Toolbar -->
+				<div class="bg-charcoal text-pure-white px-4 sm:px-6 py-3.5 border-b-[3px] border-brand-orange flex flex-wrap items-center justify-between gap-3">
+					<div class="flex items-center gap-2">
+						<button
+							id="zoom-out-btn"
+							type="button"
+							class="w-8 h-8 rounded-lg bg-dark-surface hover:bg-brand-orange text-warm-ivory hover:text-charcoal flex items-center justify-center transition-colors cursor-pointer"
+							aria-label="Zoom out"
+							title="Zoom Out"
+						>
+							<ZoomOut class="w-4 h-4" />
+						</button>
+						<span
+							id="zoom-level-label"
+							class="px-2.5 py-1 rounded-md bg-dark-surface text-xs font-bold text-brand-orange tabular-nums min-w-[54px] text-center"
+						>
+							100%
+						</span>
+						<button
+							id="zoom-in-btn"
+							type="button"
+							class="w-8 h-8 rounded-lg bg-dark-surface hover:bg-brand-orange text-warm-ivory hover:text-charcoal flex items-center justify-center transition-colors cursor-pointer"
+							aria-label="Zoom in"
+							title="Zoom In"
+						>
+							<ZoomIn class="w-4 h-4" />
+						</button>
+						<button
+							id="zoom-reset-btn"
+							type="button"
+							class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-dark-surface hover:bg-brand-orange text-warm-ivory hover:text-charcoal text-xs font-bold transition-colors cursor-pointer"
+							title="Reset Zoom"
+						>
+							<RotateCcw class="w-3.5 h-3.5" />
+							<span class="hidden sm:inline">Reset</span>
+						</button>
+					</div>
+
+					<div class="flex items-center gap-2.5">
+						<a
+							href={imageUrl}
+							target="_blank"
+							rel="noopener noreferrer"
+							class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-dark-surface hover:bg-brand-orange text-warm-ivory hover:text-charcoal text-xs font-bold transition-colors"
+						>
+							<ExternalLink class="w-3.5 h-3.5" />
+							<span>Open in New Tab</span>
+						</a>
+						<a
+							href={imageUrl}
+							download="College-Level-Committee.jpeg"
+							class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-brand-orange hover:bg-brand-orange-hover text-charcoal text-xs font-bold transition-colors shadow-xs"
+						>
+							<Download class="w-3.5 h-3.5" />
+							<span>Download</span>
+						</a>
+					</div>
+				</div>
+
+				<!-- Scrollable Image Viewport -->
+				<div class="bg-warm-ivory/60 p-4 sm:p-8 overflow-auto max-h-[82vh] flex justify-center">
+					<div class="inline-block transition-transform duration-200 origin-top" id="committee-image-wrapper">
+						<img
+							src={imageUrl}
+							alt="College Level Committee — S.S.D.P.C. Girls P.G. College, Roorkee"
+							class="max-w-full h-auto rounded-xl border border-warm-sand shadow-md bg-pure-white"
+						/>
+					</div>
+				</div>
+			</section>
+
+			<!-- Bottom Navigation -->
+			<nav
+				aria-label="Administration Pages"
+				class="pt-4 border-t border-warm-sand flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4"
+			>
+				<a
+					href="/administration/management-committee"
+					class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-pure-white border border-warm-sand hover:border-brand-orange text-sm font-bold text-charcoal hover:text-brand-orange transition-all"
+				>
+					<ArrowLeft class="w-4 h-4" />
+					<span>Back to College Management Committee</span>
+				</a>
+
+				<a
+					href="/people/faculty-post-graduate-sfs"
+					class="inline-flex items-center justify-between sm:justify-end gap-2 px-5 py-3 rounded-xl bg-charcoal hover:bg-brand-orange text-pure-white hover:text-charcoal text-sm font-bold transition-all shadow-sm"
+				>
+					<span>Next: Faculty, Post Graduate (S.F.S.)</span>
+					<ArrowRight class="w-4 h-4" />
+				</a>
+			</nav>
+		</div>
+	</main>
+</BaseLayout>
+
+<script>
+	const wrapper = document.getElementById('committee-image-wrapper');
+	const label = document.getElementById('zoom-level-label');
+	const zoomInBtn = document.getElementById('zoom-in-btn');
+	const zoomOutBtn = document.getElementById('zoom-out-btn');
+	const resetBtn = document.getElementById('zoom-reset-btn');
+
+	let zoom = 100;
+	const MIN_ZOOM = 50;
+	const MAX_ZOOM = 250;
+	const STEP = 25;
+
+	const applyZoom = () => {
+		if (wrapper) {
+			wrapper.style.transform = `scale(${zoom / 100})`;
+		}
+		if (label) {
+			label.textContent = `${zoom}%`;
+		}
+	};
+
+	zoomInBtn?.addEventListener('click', () => {
+		zoom = Math.min(MAX_ZOOM, zoom + STEP);
+		applyZoom();
+	});
+
+	zoomOutBtn?.addEventListener('click', () => {
+		zoom = Math.max(MIN_ZOOM, zoom - STEP);
+		applyZoom();
+	});
+
+	resetBtn?.addEventListener('click', () => {
+		zoom = 100;
+		applyZoom();
+	});
+</script>
