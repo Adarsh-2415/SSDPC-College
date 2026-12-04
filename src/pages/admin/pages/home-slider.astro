@@ -1,0 +1,291 @@
+---
+import AdminLayout from '../../../layouts/AdminLayout.astro';
+---
+
+<AdminLayout title="Home Page — Hero Slider" activeNav="pages">
+	<div class="max-w-6xl mx-auto space-y-8">
+		<div class="flex items-center justify-between gap-4">
+			<a href="/admin/pages" class="text-xs sm:text-sm font-semibold text-muted-text hover:text-brand-orange transition-colors">
+				&larr; Back to Website Pages
+			</a>
+			<a
+				href="/"
+				target="_blank"
+				rel="noopener noreferrer"
+				class="text-xs sm:text-sm font-semibold text-brand-orange hover:underline"
+			>
+				Preview Live Homepage &rarr;
+			</a>
+		</div>
+
+		<div id="slider-alert" class="hidden rounded-xl px-4 py-3 text-sm font-medium"></div>
+
+		<!-- Add New Slide -->
+		<div class="bg-white rounded-3xl border border-warm-sand shadow-sm overflow-hidden">
+			<div class="bg-charcoal px-6 py-5">
+				<span class="text-xs font-semibold uppercase tracking-[0.18em] text-brand-orange block mb-1">
+					Home Page
+				</span>
+				<h2 class="font-display text-2xl font-bold text-white">Add New Slider Image</h2>
+			</div>
+
+			<form id="add-slide-form" class="p-6 space-y-5">
+				<div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+					<div class="md:col-span-2">
+						<label class="block text-xs font-bold uppercase tracking-wider text-charcoal mb-1.5">
+							Upload Slider Image (Max 2 MB) or Paste Image URL
+						</label>
+						<div
+							id="slide-dropzone"
+							class="border-2 border-dashed border-warm-sand hover:border-brand-orange rounded-xl bg-warm-ivory/40 p-4 text-center transition-colors cursor-pointer mb-3"
+						>
+							<input id="slide-file-input" type="file" accept=".jpg,.jpeg,.png" class="hidden" />
+							<p class="text-sm font-semibold text-charcoal">
+								Drag &amp; drop image here, or <span class="text-brand-orange underline">browse</span>
+							</p>
+							<p class="text-xs text-muted-text mt-0.5">JPG / PNG · Max 2 MB</p>
+						</div>
+						<input
+							id="imageUrl"
+							name="imageUrl"
+							type="text"
+							required
+							placeholder="/uploads/notices/... or /DSC_0313.JPG"
+							class="w-full px-4 py-2.5 rounded-xl bg-warm-ivory/60 border border-warm-sand focus:border-brand-orange focus:bg-white focus:outline-none text-sm text-charcoal"
+						/>
+					</div>
+
+					<div>
+						<label for="title" class="block text-xs font-bold uppercase tracking-wider text-charcoal mb-1.5">
+							Slide Title (Optional)
+						</label>
+						<input
+							id="title"
+							name="title"
+							type="text"
+							maxlength="200"
+							placeholder="e.g., Academic Excellence & Campus Heritage"
+							class="w-full px-4 py-2.5 rounded-xl bg-warm-ivory/60 border border-warm-sand focus:border-brand-orange focus:bg-white focus:outline-none text-sm text-charcoal"
+						/>
+					</div>
+
+					<div>
+						<label for="altText" class="block text-xs font-bold uppercase tracking-wider text-charcoal mb-1.5">
+							Alt Text (Optional)
+						</label>
+						<input
+							id="altText"
+							name="altText"
+							type="text"
+							maxlength="255"
+							placeholder="Describe the image for accessibility"
+							class="w-full px-4 py-2.5 rounded-xl bg-warm-ivory/60 border border-warm-sand focus:border-brand-orange focus:bg-white focus:outline-none text-sm text-charcoal"
+						/>
+					</div>
+
+					<div class="md:col-span-2">
+						<label for="subtitle" class="block text-xs font-bold uppercase tracking-wider text-charcoal mb-1.5">
+							Caption / Subtitle (Optional)
+						</label>
+						<input
+							id="subtitle"
+							name="subtitle"
+							type="text"
+							maxlength="300"
+							placeholder="Short caption shown on the slide"
+							class="w-full px-4 py-2.5 rounded-xl bg-warm-ivory/60 border border-warm-sand focus:border-brand-orange focus:bg-white focus:outline-none text-sm text-charcoal"
+						/>
+					</div>
+				</div>
+
+				<button
+					type="submit"
+					class="inline-flex items-center justify-center px-6 py-2.5 rounded-xl bg-brand-orange hover:bg-[#e07222] text-white text-sm font-bold transition-colors cursor-pointer"
+				>
+					+ Add Slide
+				</button>
+			</form>
+		</div>
+
+		<!-- Existing Slides -->
+		<div class="bg-white rounded-3xl border border-warm-sand shadow-sm overflow-hidden">
+			<div class="px-6 py-5 border-b border-warm-sand flex items-center justify-between">
+				<div>
+					<h3 class="font-display text-lg font-bold text-charcoal">Current Hero Slider Sequence</h3>
+					<p class="text-xs text-muted-text mt-0.5">Use Up / Down to change the order on the homepage</p>
+				</div>
+				<span id="slides-count" class="text-xs font-semibold px-3 py-1 rounded-full bg-warm-ivory text-charcoal border border-warm-sand">
+					Loading...
+				</span>
+			</div>
+
+			<div id="slides-list" class="divide-y divide-warm-sand/70">
+				<div class="p-8 text-center text-sm text-muted-text">Loading slides...</div>
+			</div>
+		</div>
+	</div>
+</AdminLayout>
+
+<script is:inline>
+	(function () {
+		const alertEl = document.getElementById('slider-alert');
+		const form = document.getElementById('add-slide-form');
+		const imageUrlInput = document.getElementById('imageUrl');
+		const dropzone = document.getElementById('slide-dropzone');
+		const fileInput = document.getElementById('slide-file-input');
+		const slidesList = document.getElementById('slides-list');
+		const slidesCount = document.getElementById('slides-count');
+
+		function showAlert(msg, isError) {
+			alertEl.textContent = msg;
+			alertEl.className = isError
+				? 'rounded-xl px-4 py-3 text-sm font-medium bg-red-50 text-red-700 border border-red-200'
+				: 'rounded-xl px-4 py-3 text-sm font-medium bg-emerald-50 text-emerald-700 border border-emerald-200';
+			alertEl.classList.remove('hidden');
+		}
+
+		async function uploadImage(file) {
+			if (!file) return;
+			if (file.size > 2 * 1024 * 1024) {
+				showAlert('Image exceeds 2 MB limit.', true);
+				return;
+			}
+			const fd = new FormData();
+			fd.append('files', file);
+			const res = await fetch('/api/admin/upload', { method: 'POST', credentials: 'same-origin', body: fd });
+			const data = await res.json();
+			if (!res.ok) {
+				showAlert(data.error || 'Upload failed.', true);
+				return;
+			}
+			if (data.files?.[0]?.url) {
+				imageUrlInput.value = data.files[0].url;
+				showAlert('Image uploaded! Click "+ Add Slide" to save.', false);
+			}
+		}
+
+		dropzone?.addEventListener('click', () => fileInput?.click());
+		fileInput?.addEventListener('change', () => uploadImage(fileInput.files?.[0]));
+		dropzone?.addEventListener('dragover', (e) => {
+			e.preventDefault();
+			dropzone.classList.add('border-brand-orange', 'bg-brand-orange/5');
+		});
+		dropzone?.addEventListener('dragleave', () => {
+			dropzone.classList.remove('border-brand-orange', 'bg-brand-orange/5');
+		});
+		dropzone?.addEventListener('drop', (e) => {
+			e.preventDefault();
+			dropzone.classList.remove('border-brand-orange', 'bg-brand-orange/5');
+			uploadImage(e.dataTransfer?.files?.[0]);
+		});
+
+		function escapeHtml(str) {
+			return String(str ?? '')
+				.replace(/&/g, '&amp;')
+				.replace(/</g, '&lt;')
+				.replace(/>/g, '&gt;')
+				.replace(/"/g, '&quot;');
+		}
+
+		async function loadSlides() {
+			const res = await fetch('/api/admin/hero-slides');
+			const data = await res.json();
+			if (!res.ok) {
+				slidesList.innerHTML = '<div class="p-8 text-center text-sm text-red-600">Failed to load slides.</div>';
+				return;
+			}
+			const slides = data.slides || [];
+			slidesCount.textContent = slides.length + ' slides';
+
+			if (slides.length === 0) {
+				slidesList.innerHTML = '<div class="p-8 text-center text-sm text-muted-text">No slides yet. Add one above.</div>';
+				return;
+			}
+
+			slidesList.innerHTML = slides
+				.map((s, idx) => `
+					<div class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-warm-ivory/30 transition-colors">
+						<div class="flex items-center gap-4 min-w-0">
+							<span class="text-xs font-bold text-muted-text w-6 text-center">#${idx + 1}</span>
+							<img src="${escapeHtml(s.imageUrl)}" alt="${escapeHtml(s.altText)}" class="w-28 h-16 object-cover rounded-xl border border-warm-sand shrink-0 bg-charcoal" />
+							<div class="min-w-0">
+								<p class="font-semibold text-charcoal text-sm truncate">${escapeHtml(s.title || 'Untitled Slide')}</p>
+								<p class="text-xs text-muted-text truncate mt-0.5">${escapeHtml(s.subtitle || s.imageUrl)}</p>
+								<span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-semibold ${s.isActive ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">
+									${s.isActive ? 'Active' : 'Hidden'}
+								</span>
+							</div>
+						</div>
+
+						<div class="flex flex-wrap items-center gap-2 shrink-0">
+							<button type="button" data-move="up" data-id="${s.id}" ${idx === 0 ? 'disabled' : ''} class="px-2.5 py-1.5 rounded-lg border border-warm-sand text-xs font-semibold text-charcoal hover:border-brand-orange disabled:opacity-40 cursor-pointer">↑ Up</button>
+							<button type="button" data-move="down" data-id="${s.id}" ${idx === slides.length - 1 ? 'disabled' : ''} class="px-2.5 py-1.5 rounded-lg border border-warm-sand text-xs font-semibold text-charcoal hover:border-brand-orange disabled:opacity-40 cursor-pointer">↓ Down</button>
+							<button type="button" data-toggle="${s.id}" data-active="${s.isActive}" class="px-3 py-1.5 rounded-lg border border-warm-sand text-xs font-semibold text-charcoal hover:border-brand-orange cursor-pointer">
+								${s.isActive ? 'Hide' : 'Show'}
+							</button>
+							<button type="button" data-delete="${s.id}" class="px-3 py-1.5 rounded-lg border border-red-200 text-xs font-semibold text-red-600 hover:bg-red-50 cursor-pointer">Delete</button>
+						</div>
+					</div>
+				`)
+				.join('');
+		}
+
+		slidesList.addEventListener('click', async (e) => {
+			const move = e.target.getAttribute('data-move');
+			const id = e.target.getAttribute('data-id');
+			const toggleId = e.target.getAttribute('data-toggle');
+			const deleteId = e.target.getAttribute('data-delete');
+
+			if (move && id) {
+				await fetch('/api/admin/hero-slides', {
+					method: 'PATCH',
+					headers: { 'Content-Type': 'application/json' },
+					body: JSON.stringify({ id: Number(id), direction: move })
+				});
+				await loadSlides();
+			} else if (toggleId) {
+				const currentActive = e.target.getAttribute('data-active') === 'true';
+				await fetch('/api/admin/hero-slides', {
+					method: 'PATCH',
+					headers: { 'Content-Type': 'application/json' },
+					body: JSON.stringify({ id: Number(toggleId), isActive: !currentActive })
+				});
+				await loadSlides();
+			} else if (deleteId) {
+				if (!confirm('Delete this slide?')) return;
+				await fetch('/api/admin/hero-slides', {
+					method: 'DELETE',
+					headers: { 'Content-Type': 'application/json' },
+					body: JSON.stringify({ id: Number(deleteId) })
+				});
+				showAlert('Slide deleted.', false);
+				await loadSlides();
+			}
+		});
+
+		form?.addEventListener('submit', async (e) => {
+			e.preventDefault();
+			const fd = new FormData(form);
+			const res = await fetch('/api/admin/hero-slides', {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify({
+					imageUrl: String(fd.get('imageUrl') || ''),
+					title: String(fd.get('title') || ''),
+					subtitle: String(fd.get('subtitle') || ''),
+					altText: String(fd.get('altText') || '')
+				})
+			});
+			const data = await res.json();
+			if (!res.ok) {
+				showAlert(data.error || 'Failed to add slide.', true);
+				return;
+			}
+			form.reset();
+			showAlert('Slide added to homepage slider!', false);
+			await loadSlides();
+		});
+
+		loadSlides();
+	})();
+</script>

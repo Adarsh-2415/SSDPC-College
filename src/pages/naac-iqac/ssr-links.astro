@@ -1,0 +1,57 @@
+---
+import type { RowDataPacket } from 'mysql2/promise';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/ui/PageHeader.astro';
+import { ensureDatabaseSchema, getDbPool, isDatabaseConfigured } from '../../lib/db';
+import { sanitizeRichHtml } from '../../lib/sanitize';
+import { SESSION_COOKIE_NAME, verifySessionToken } from '../../lib/auth';
+
+let title = 'Self Study Report (SSR)';
+let eyebrow = 'NAAC | IQAC';
+let subtitle = 'Institutional Self Study Report (SSR) documents, metrics, and enclosures.';
+let contentHtml = '';
+
+const adminSession = verifySessionToken(Astro.cookies.get(SESSION_COOKIE_NAME)?.value);
+const isPreview = Astro.url.searchParams.get('preview') === '1' && Boolean(adminSession);
+
+if (isDatabaseConfigured()) {
+	try {
+		await ensureDatabaseSchema();
+		const db = getDbPool();
+		const [rows] = await db.execute<RowDataPacket[]>(
+			'SELECT title, eyebrow, subtitle, draft_html AS draftHtml, content_html AS contentHtml FROM page_contents WHERE slug = ? LIMIT 1',
+			['ssr']
+		);
+		if (rows[0]) {
+			title = String(rows[0].title || title);
+			eyebrow = String(rows[0].eyebrow || eyebrow);
+			subtitle = String(rows[0].subtitle || subtitle);
+			const raw = isPreview ? (rows[0].draftHtml || rows[0].contentHtml || '') : (rows[0].contentHtml || '');
+			contentHtml = sanitizeRichHtml(String(raw));
+		}
+	} catch {}
+}
+---
+
+<BaseLayout title={title} description={subtitle}>
+	<PageHeader
+		title={title}
+		eyebrow={eyebrow}
+		subtitle={subtitle}
+		breadcrumbs={[{ label: 'NAAC | IQAC', href: '/naac-iqac/overview' }, { label: 'SSR Links' }]}
+	/>
+
+	<section class="py-14 md:py-20 bg-warm-ivory">
+		<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+			<div class="bg-white rounded-3xl border border-warm-sand shadow-sm p-6 sm:p-10">
+				{contentHtml ? (
+					<div class="prose max-w-none text-charcoal leading-relaxed space-y-4" set:html={contentHtml} />
+				) : (
+					<div class="text-center py-12 text-muted-text text-sm">
+						Content for <strong>Self Study Report (SSR)</strong> will be updated soon from the College Admin Panel.
+					</div>
+				)}
+			</div>
+		</div>
+	</section>
+</BaseLayout>

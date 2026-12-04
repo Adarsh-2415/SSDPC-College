@@ -1,0 +1,270 @@
+---
+import type { RowDataPacket } from 'mysql2/promise';
+import AdminLayout from '../../../../layouts/AdminLayout.astro';
+import RichContentEditor from '../../../../components/admin/RichContentEditor.astro';
+import { ensureDatabaseSchema, getDbPool, isDatabaseConfigured } from '../../../../lib/db';
+
+const { slug } = Astro.params;
+const cleanSlug = (slug || '').toLowerCase();
+
+const PAGE_DEFAULTS: Record<string, { title: string; eyebrow: string; subtitle: string; publicHref: string }> = {
+	'naac-iqac': {
+		title: 'NAAC | IQAC',
+		eyebrow: 'Quality Assurance',
+		subtitle: 'Internal Quality Assurance Cell (IQAC) & NAAC accreditation details.',
+		publicHref: '/naac-iqac/overview',
+	},
+	ssr: {
+		title: 'Self Study Report (SSR)',
+		eyebrow: 'NAAC | IQAC',
+		subtitle: 'Institutional Self Study Report (SSR) documents, metrics, and enclosures.',
+		publicHref: '/naac-iqac/ssr-links',
+	},
+};
+
+const defaults = PAGE_DEFAULTS[cleanSlug];
+if (!defaults) {
+	return Astro.redirect('/admin/pages', 302);
+}
+
+let title = defaults.title;
+let eyebrow = defaults.eyebrow;
+let subtitle = defaults.subtitle;
+let draftHtml = '';
+let status: 'draft' | 'published' = 'draft';
+
+if (isDatabaseConfigured()) {
+	try {
+		await ensureDatabaseSchema();
+		const db = getDbPool();
+		const [rows] = await db.execute<RowDataPacket[]>(
+			'SELECT title, eyebrow, subtitle, draft_html AS draftHtml, content_html AS contentHtml, status FROM page_contents WHERE slug = ? LIMIT 1',
+			[cleanSlug]
+		);
+		if (rows[0]) {
+			title = String(rows[0].title || defaults.title);
+			eyebrow = String(rows[0].eyebrow || defaults.eyebrow);
+			subtitle = String(rows[0].subtitle || defaults.subtitle);
+			draftHtml = String(rows[0].draftHtml || rows[0].contentHtml || '');
+			status = rows[0].status === 'published' ? 'published' : 'draft';
+		}
+	} catch {}
+}
+---
+
+<AdminLayout title={`Edit: ${defaults.title}`} activeNav="pages">
+	<div class="max-w-5xl mx-auto space-y-6">
+		<div class="flex flex-wrap items-center justify-between gap-4">
+			<a href="/admin/pages" class="text-xs sm:text-sm font-semibold text-muted-text hover:text-brand-orange transition-colors">
+				&larr; Back to Website Pages
+			</a>
+			<div class="flex items-center gap-3">
+				<span
+					id="page-status-badge"
+					class={`px-3 py-1 rounded-full text-xs font-bold ${
+						status === 'published' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'
+					}`}
+				>
+					{status === 'published' ? 'Published' : 'Draft'}
+				</span>
+				<a
+					href={defaults.publicHref}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="text-xs sm:text-sm font-semibold text-brand-orange hover:underline"
+				>
+					View Live Page &rarr;
+				</a>
+			</div>
+		</div>
+
+		<div id="page-save-alert" class="hidden rounded-xl px-4 py-3 text-sm font-medium"></div>
+
+		<!-- Draft Reminder Banner -->
+		<div
+			id="draft-reminder-banner"
+			class={`rounded-2xl border border-amber-300 bg-amber-50 px-5 py-3.5 text-sm text-amber-900 flex items-center justify-between gap-3 ${
+				status === 'draft' ? '' : 'hidden'
+			}`}
+		>
+			<span>
+				<strong>Unpublished Draft:</strong> This content is currently saved as a draft and is <strong>not live</strong> on the website yet. Preview it and click <strong>Publish Live</strong> when ready.
+			</span>
+		</div>
+
+		<div class="bg-white rounded-3xl border border-warm-sand shadow-sm overflow-hidden">
+			<div class="bg-charcoal px-6 py-5 flex flex-wrap items-center justify-between gap-4">
+				<div>
+					<span class="text-xs font-semibold uppercase tracking-[0.18em] text-brand-orange block mb-1">
+						Block Page Builder
+					</span>
+					<h2 class="font-display text-2xl font-bold text-white">{defaults.title}</h2>
+				</div>
+				<div class="flex flex-wrap items-center gap-2.5">
+					<button
+						type="button"
+						id="preview-page-btn"
+						class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+					>
+						👁 Preview
+					</button>
+					<button
+						type="button"
+						id="save-draft-btn"
+						class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-bold transition-colors cursor-pointer"
+					>
+						Save Draft
+					</button>
+					<button
+						type="button"
+						id="publish-live-btn"
+						disabled={status !== 'draft'}
+						title="Save a draft first before publishing live"
+						class="px-5 py-2 rounded-xl bg-brand-orange hover:bg-[#e07222] disabled:opacity-45 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-bold transition-colors cursor-pointer"
+					>
+						Publish Live
+					</button>
+				</div>
+			</div>
+
+			<div class="p-6 space-y-5">
+				<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+					<div>
+						<label for="page-title" class="block text-xs font-bold uppercase tracking-wider text-charcoal mb-1.5">
+							Page Title
+						</label>
+						<input
+							id="page-title"
+							type="text"
+							required
+							value={title}
+							class="w-full px-4 py-2.5 rounded-xl bg-warm-ivory/60 border border-warm-sand focus:border-brand-orange focus:bg-white focus:outline-none text-sm text-charcoal"
+						/>
+					</div>
+					<div>
+						<label for="page-eyebrow" class="block text-xs font-bold uppercase tracking-wider text-charcoal mb-1.5">
+							Eyebrow Label
+						</label>
+						<input
+							id="page-eyebrow"
+							type="text"
+							value={eyebrow}
+							class="w-full px-4 py-2.5 rounded-xl bg-warm-ivory/60 border border-warm-sand focus:border-brand-orange focus:bg-white focus:outline-none text-sm text-charcoal"
+						/>
+					</div>
+					<div class="md:col-span-2">
+						<label for="page-subtitle" class="block text-xs font-bold uppercase tracking-wider text-charcoal mb-1.5">
+							Subtitle
+						</label>
+						<input
+							id="page-subtitle"
+							type="text"
+							value={subtitle}
+							class="w-full px-4 py-2.5 rounded-xl bg-warm-ivory/60 border border-warm-sand focus:border-brand-orange focus:bg-white focus:outline-none text-sm text-charcoal"
+						/>
+					</div>
+				</div>
+
+				<div>
+					<label class="block text-xs font-bold uppercase tracking-wider text-charcoal mb-2">
+						Page Content Blocks
+					</label>
+					<RichContentEditor id="page-rich-editor" initialHtml={draftHtml} />
+				</div>
+			</div>
+		</div>
+	</div>
+</AdminLayout>
+
+<script is:inline define:vars={{ cleanSlug, publicHref: defaults.publicHref }}>
+	(function () {
+		const alertEl = document.getElementById('page-save-alert');
+		const draftBanner = document.getElementById('draft-reminder-banner');
+		const statusBadge = document.getElementById('page-status-badge');
+		const previewBtn = document.getElementById('preview-page-btn');
+		const draftBtn = document.getElementById('save-draft-btn');
+		const publishBtn = document.getElementById('publish-live-btn');
+
+		// Disable Publish Live whenever user edits inputs until they Save Draft
+		['page-title', 'page-eyebrow', 'page-subtitle'].forEach((id) => {
+			document.getElementById(id)?.addEventListener('input', () => {
+				publishBtn.disabled = true;
+			});
+		});
+		document.getElementById('page-rich-editor-blocks')?.addEventListener('input', () => {
+			publishBtn.disabled = true;
+		});
+		document.querySelector('[data-builder-id="page-rich-editor"]')?.addEventListener('click', (e) => {
+			if (e.target.closest('[data-add-block], [data-act], [data-t]')) {
+				publishBtn.disabled = true;
+			}
+		});
+
+		function showAlert(msg, isError) {
+			alertEl.textContent = msg;
+			alertEl.className = isError
+				? 'rounded-xl px-4 py-3 text-sm font-medium bg-red-50 text-red-700 border border-red-200'
+				: 'rounded-xl px-4 py-3 text-sm font-medium bg-emerald-50 text-emerald-700 border border-emerald-200';
+			alertEl.classList.remove('hidden');
+		}
+
+		previewBtn?.addEventListener('click', async () => {
+			await savePage('draft');
+			window.openRichEditorPreview?.(`${publicHref}?preview=1`);
+		});
+
+		async function savePage(action) {
+			draftBtn.disabled = true;
+			publishBtn.disabled = true;
+
+			const payload = {
+				slug: cleanSlug,
+				action,
+				title: document.getElementById('page-title').value,
+				eyebrow: document.getElementById('page-eyebrow').value,
+				subtitle: document.getElementById('page-subtitle').value,
+				contentHtml: window.getRichEditorHtml('page-rich-editor'),
+			};
+
+			try {
+				const res = await fetch('/api/admin/page-content', {
+					method: 'PUT',
+					headers: { 'Content-Type': 'application/json' },
+					credentials: 'same-origin',
+					body: JSON.stringify(payload),
+				});
+				const data = await res.json();
+				if (!res.ok) {
+					showAlert(data.error || 'Failed to save.', true);
+					return;
+				}
+				if (statusBadge) {
+					const isPub = data.status === 'published';
+					statusBadge.textContent = isPub ? 'Published' : 'Draft';
+					statusBadge.className = isPub
+						? 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700'
+						: 'px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-700';
+				}
+				if (draftBanner) {
+					draftBanner.classList.toggle('hidden', data.status === 'published');
+				}
+				showAlert(data.message || 'Saved!', false);
+				return data.status === 'draft';
+			} catch {
+				showAlert('Network error while saving.', true);
+				return false;
+			} finally {
+				draftBtn.disabled = false;
+				publishBtn.disabled = action === 'publish';
+			}
+		}
+
+		draftBtn?.addEventListener('click', () => savePage('draft'));
+		publishBtn?.addEventListener('click', () => {
+			if (!confirm('Are you sure you want to publish this content to the live website? If you need any edits, click Cancel and update your draft first.')) {
+				return;
+			}
+			savePage('publish');
+		});
+	})();
+</script>

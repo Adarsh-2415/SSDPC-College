@@ -1,7 +1,9 @@
 ---
 import { ChevronLeft, ChevronRight } from '@lucide/astro';
+import type { RowDataPacket } from 'mysql2/promise';
+import { ensureDatabaseSchema, getDbPool, isDatabaseConfigured } from '../../lib/db';
 
-const slides = [
+const defaultSlides = [
 	{
 		image: '/DSC_0313.JPG',
 		alt: 'S.S.D.P.C. Girls P.G. College Campus View',
@@ -33,6 +35,31 @@ const slides = [
 		caption: 'Affiliated to Sri Dev Suman Uttarakhand University with a proud legacy.'
 	}
 ];
+
+let slides = defaultSlides;
+
+if (isDatabaseConfigured()) {
+	try {
+		await ensureDatabaseSchema();
+		const db = getDbPool();
+		const [rows] = await db.execute<RowDataPacket[]>(
+			`SELECT image_url AS image, alt_text AS alt, title, subtitle AS caption
+			 FROM hero_slides
+			 WHERE is_active = 1
+			 ORDER BY sort_order ASC, id ASC`
+		);
+		if (rows.length > 0) {
+			slides = rows.map((r) => ({
+				image: String(r.image || ''),
+				alt: String(r.alt || r.title || 'College Campus'),
+				title: String(r.title || ''),
+				caption: String(r.caption || '')
+			}));
+		}
+	} catch {
+		slides = defaultSlides;
+	}
+}
 ---
 
 <section

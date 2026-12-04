@@ -1,0 +1,175 @@
+---
+import AdminLayout from '../../../layouts/AdminLayout.astro';
+
+interface PageEntry {
+	name: string;
+	section: string;
+	description: string;
+	enabled: boolean;
+	editHref?: string;
+	publicHref: string;
+}
+
+const pages: PageEntry[] = [
+	{
+		name: 'Home Page — Hero Slider',
+		section: 'Home',
+		description: 'Add, remove, reorder, and manage homepage hero slider images and captions.',
+		enabled: true,
+		editHref: '/admin/pages/home-slider',
+		publicHref: '/',
+	},
+	{
+		name: 'NAAC | IQAC',
+		section: 'NAAC | IQAC',
+		description: 'Manage NAAC / IQAC content, tables, documents, images, and video links.',
+		enabled: true,
+		editHref: '/admin/pages/edit/naac-iqac',
+		publicHref: '/naac-iqac/overview',
+	},
+	{
+		name: 'SSR',
+		section: 'NAAC | IQAC',
+		description: 'Manage Self Study Report (SSR) content, PDFs, tables, and links.',
+		enabled: true,
+		editHref: '/admin/pages/edit/ssr',
+		publicHref: '/naac-iqac/ssr-links',
+	},
+	{
+		name: 'About College',
+		section: 'About Us',
+		description: 'College history, profile, and overview.',
+		enabled: false,
+		publicHref: '/about/college',
+	},
+	{
+		name: "President's Message",
+		section: 'About Us',
+		description: 'Message from the Management President.',
+		enabled: false,
+		publicHref: '/about/president-message',
+	},
+	{
+		name: "Principal's Message",
+		section: 'About Us',
+		description: 'Message from the Principal.',
+		enabled: false,
+		publicHref: '/about/principal-message',
+	},
+	{
+		name: 'Vision & Mission',
+		section: 'Administration',
+		description: 'Institutional vision, mission, and core values.',
+		enabled: false,
+		publicHref: '/administration/vision-mission',
+	},
+	{
+		name: 'Courses Offered',
+		section: 'Academics',
+		description: 'Undergraduate and postgraduate programmes and seat intake.',
+		enabled: false,
+		publicHref: '/academics/courses-offered',
+	},
+	{
+		name: 'Academic Calendar',
+		section: 'Academics',
+		description: 'Official academic schedules and holiday calendars.',
+		enabled: false,
+		publicHref: '/academics/academic-calendar',
+	},
+	{
+		name: 'Faculty & Staff',
+		section: 'People',
+		description: 'Post-Graduate, Graduate, and Non-Teaching staff directories.',
+		enabled: false,
+		publicHref: '/people/faculty-graduate',
+	},
+	{
+		name: 'Student Enrolment',
+		section: 'People',
+		description: 'Class-wise student enrolment figures.',
+		enabled: false,
+		publicHref: '/people/student-enrolment',
+	},
+];
+---
+
+<AdminLayout title="Manage Website Pages" activeNav="pages">
+	<div class="max-w-6xl mx-auto space-y-6">
+		<div class="bg-charcoal text-white rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+			<div>
+				<span class="text-xs font-semibold uppercase tracking-[0.18em] text-brand-orange block mb-1">
+					Content Management
+				</span>
+				<h2 class="font-display text-2xl sm:text-3xl font-bold">
+					Website Pages &amp; Content
+				</h2>
+				<p class="text-sm text-white/70 mt-1">
+					Select an enabled page below to manage its live content. Additional pages will be unlocked phase by phase.
+				</p>
+			</div>
+			<span class="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-semibold bg-brand-orange/20 text-brand-orange border border-brand-orange/30 shrink-0">
+				3 Pages Active
+			</span>
+		</div>
+
+		<div class="bg-white rounded-3xl border border-warm-sand shadow-sm overflow-hidden">
+			<div class="overflow-x-auto">
+				<table class="w-full text-left border-collapse">
+					<thead>
+						<tr class="bg-warm-ivory/70 border-b border-warm-sand text-xs font-semibold uppercase tracking-wider text-muted-text">
+							<th class="py-3.5 px-6">Page</th>
+							<th class="py-3.5 px-4">Section</th>
+							<th class="py-3.5 px-4">Status</th>
+							<th class="py-3.5 px-6 text-right">Action</th>
+						</tr>
+					</thead>
+					<tbody class="divide-y divide-warm-sand/70 text-sm">
+						{pages.map((page) => (
+							<tr class={page.enabled ? 'hover:bg-warm-ivory/40 transition-colors' : 'opacity-60 bg-warm-ivory/20'}>
+								<td class="py-4 px-6">
+									<p class="font-semibold text-charcoal">{page.name}</p>
+									<p class="text-xs text-muted-text mt-0.5">{page.description}</p>
+								</td>
+								<td class="py-4 px-4 text-muted-text whitespace-nowrap">{page.section}</td>
+								<td class="py-4 px-4 whitespace-nowrap">
+									{page.enabled ? (
+										<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-700">
+											Enabled
+										</span>
+									) : (
+										<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-warm-sand text-muted-text">
+											Coming Soon
+										</span>
+									)}
+								</td>
+								<td class="py-4 px-6 text-right whitespace-nowrap space-x-2">
+									<a
+										href={page.publicHref}
+										target="_blank"
+										rel="noopener noreferrer"
+										class="inline-flex items-center px-3 py-1.5 rounded-xl border border-warm-sand text-xs font-semibold text-charcoal hover:border-brand-orange hover:text-brand-orange transition-colors"
+									>
+										View
+									</a>
+									{page.enabled && page.editHref ? (
+										<a
+											href={page.editHref}
+											class="inline-flex items-center px-3.5 py-1.5 rounded-xl bg-brand-orange hover:bg-[#e07222] text-white text-xs font-semibold transition-colors"
+										>
+											Manage Content
+										</a>
+									) : (
+										<span class="inline-flex items-center px-3.5 py-1.5 rounded-xl bg-warm-sand/60 text-muted-text text-xs font-semibold cursor-not-allowed">
+											Locked
+										</span>
+									)}
+								</td>
+							</tr>
+						))}
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</div>
+</AdminLayout>

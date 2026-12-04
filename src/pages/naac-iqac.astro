@@ -1,0 +1,52 @@
+---
+import type { RowDataPacket } from 'mysql2/promise';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/ui/PageHeader.astro';
+import { ensureDatabaseSchema, getDbPool, isDatabaseConfigured } from '../lib/db';
+import { sanitizeRichHtml } from '../lib/sanitize';
+
+let title = 'NAAC | IQAC';
+let eyebrow = 'Quality Assurance';
+let subtitle = 'Internal Quality Assurance Cell (IQAC) & NAAC accreditation details.';
+let contentHtml = '';
+
+if (isDatabaseConfigured()) {
+	try {
+		await ensureDatabaseSchema();
+		const db = getDbPool();
+		const [rows] = await db.execute<RowDataPacket[]>(
+			'SELECT title, eyebrow, subtitle, content_html AS contentHtml FROM page_contents WHERE slug = ? LIMIT 1',
+			['naac-iqac']
+		);
+		if (rows[0]) {
+			title = String(rows[0].title || title);
+			eyebrow = String(rows[0].eyebrow || eyebrow);
+			subtitle = String(rows[0].subtitle || subtitle);
+			contentHtml = sanitizeRichHtml(String(rows[0].contentHtml || ''));
+		}
+	} catch {}
+}
+---
+
+<BaseLayout title={title} description={subtitle}>
+	<PageHeader
+		title={title}
+		eyebrow={eyebrow}
+		subtitle={subtitle}
+		breadcrumbs={[{ label: 'NAAC | IQAC' }]}
+	/>
+
+	<section class="py-14 md:py-20 bg-warm-ivory">
+		<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+			<div class="bg-white rounded-3xl border border-warm-sand shadow-sm p-6 sm:p-10">
+				{contentHtml ? (
+					<div class="prose max-w-none text-charcoal leading-relaxed space-y-4" set:html={contentHtml} />
+				) : (
+					<div class="text-center py-12 text-muted-text text-sm">
+						Content for <strong>NAAC | IQAC</strong> will be updated soon from the College Admin Panel.
+					</div>
+				)}
+			</div>
+		</div>
+	</section>
+</BaseLayout>
