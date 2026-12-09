@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/ui/PageHeader.astro';
+import DynamicPageBlocks from '../components/ui/DynamicPageBlocks.astro';
+import { navigationItems } from '../data/navigation';
+
+const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
+
+let matchedSection = '';
+let matchedLabel = '';
+let matchedHref = '';
+
+for (const item of navigationItems) {
+	if (item.children) {
+		for (const child of item.children) {
+			if (child.href === pathname) {
+				matchedSection = item.label;
+				matchedLabel = child.label;
+				matchedHref = child.href;
+				break;
+			}
+		}
+	}
+	if (matchedHref) break;
+}
+
+if (!matchedHref) {
+	return new Response('Page Not Found', { status: 404 });
+}
+
+const slug = pathname.replace(/^\//, '').replace(/\//g, '-');
+---
+
+<BaseLayout
+	title={matchedLabel}
+	description={`${matchedLabel} — S.S.D.P.C. Girls P.G. College, Roorkee`}
+>
+	<PageHeader
+		title={matchedLabel}
+		eyebrow={matchedSection}
+		subtitle={`Official information and updates for ${matchedLabel}.`}
+		breadcrumbs={[
+			{ label: matchedSection },
+			{ label: matchedLabel },
+		]}
+	/>
+
+	<DynamicPageBlocks slug={slug} />
+</BaseLayout>

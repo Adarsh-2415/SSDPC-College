@@ -1,6 +1,7 @@
----
+﻿---
 import { ArrowLeft, ArrowRight, Award, ShieldCheck, UserCheck, Users } from '@lucide/astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import DynamicPageBlocks from '../../components/ui/DynamicPageBlocks.astro';
 import PageHeader from '../../components/ui/PageHeader.astro';
 
 const officeBearers = [
@@ -31,7 +32,7 @@ const members = [
 >
 	<PageHeader
 		title="College Management Committee"
-		eyebrow="Administration • Governing Body"
+		eyebrow="Administration â€¢ Governing Body"
 		subtitle="Office bearers, institutional representatives, and members guiding S.S.D.P.C. Girls P.G. College, Roorkee."
 		breadcrumbs={[
 			{ label: 'Administration', href: '/administration/vision-mission' },
@@ -179,6 +180,7 @@ const members = [
 			</nav>
 		</div>
 	</main>
+	<DynamicPageBlocks slug="management-committee" />
 </BaseLayout>
 
 <script>
@@ -210,3 +212,4 @@ const members = [
 		}
 	}
 </script>
+

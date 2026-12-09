@@ -1,97 +1,68 @@
 ---
 import AdminLayout from '../../../layouts/AdminLayout.astro';
+import { navigationItems } from '../../../data/navigation';
 
 interface PageEntry {
 	name: string;
 	section: string;
-	description: string;
-	enabled: boolean;
-	editHref?: string;
+	editHref: string;
 	publicHref: string;
 }
 
-const pages: PageEntry[] = [
+interface PageGroup {
+	section: string;
+	pages: PageEntry[];
+}
+
+const SLUG_OVERRIDES: Record<string, string> = {
+	'/about/college': 'about-college',
+	'/about/president-message': 'president-message',
+	'/about/principal-message': 'principal-message',
+	'/naac-iqac/overview': 'naac-iqac',
+	'/naac-iqac/ssr-links': 'ssr',
+	'/administration/vision-mission': 'vision-mission',
+	'/administration/organogram': 'organogram',
+	'/administration/management-committee': 'management-committee',
+	'/administration/college-committee': 'college-committee',
+	'/academics/courses-offered': 'courses-offered',
+	'/academics/academic-calendar': 'academic-calendar',
+	'/people/faculty-graduate': 'faculty-graduate',
+	'/people/faculty-post-graduate-sfs': 'faculty-post-graduate-sfs',
+	'/people/non-teaching-staff': 'non-teaching-staff',
+	'/people/student-enrolment': 'student-enrolment',
+};
+
+const groups: PageGroup[] = [
 	{
-		name: 'Home Page — Hero Slider',
 		section: 'Home',
-		description: 'Add, remove, reorder, and manage homepage hero slider images and captions.',
-		enabled: true,
-		editHref: '/admin/pages/home-slider',
-		publicHref: '/',
-	},
-	{
-		name: 'NAAC | IQAC',
-		section: 'NAAC | IQAC',
-		description: 'Manage NAAC / IQAC content, tables, documents, images, and video links.',
-		enabled: true,
-		editHref: '/admin/pages/edit/naac-iqac',
-		publicHref: '/naac-iqac/overview',
-	},
-	{
-		name: 'SSR',
-		section: 'NAAC | IQAC',
-		description: 'Manage Self Study Report (SSR) content, PDFs, tables, and links.',
-		enabled: true,
-		editHref: '/admin/pages/edit/ssr',
-		publicHref: '/naac-iqac/ssr-links',
-	},
-	{
-		name: 'About College',
-		section: 'About Us',
-		description: 'College history, profile, and overview.',
-		enabled: false,
-		publicHref: '/about/college',
-	},
-	{
-		name: "President's Message",
-		section: 'About Us',
-		description: 'Message from the Management President.',
-		enabled: false,
-		publicHref: '/about/president-message',
-	},
-	{
-		name: "Principal's Message",
-		section: 'About Us',
-		description: 'Message from the Principal.',
-		enabled: false,
-		publicHref: '/about/principal-message',
-	},
-	{
-		name: 'Vision & Mission',
-		section: 'Administration',
-		description: 'Institutional vision, mission, and core values.',
-		enabled: false,
-		publicHref: '/administration/vision-mission',
-	},
-	{
-		name: 'Courses Offered',
-		section: 'Academics',
-		description: 'Undergraduate and postgraduate programmes and seat intake.',
-		enabled: false,
-		publicHref: '/academics/courses-offered',
-	},
-	{
-		name: 'Academic Calendar',
-		section: 'Academics',
-		description: 'Official academic schedules and holiday calendars.',
-		enabled: false,
-		publicHref: '/academics/academic-calendar',
-	},
-	{
-		name: 'Faculty & Staff',
-		section: 'People',
-		description: 'Post-Graduate, Graduate, and Non-Teaching staff directories.',
-		enabled: false,
-		publicHref: '/people/faculty-graduate',
-	},
-	{
-		name: 'Student Enrolment',
-		section: 'People',
-		description: 'Class-wise student enrolment figures.',
-		enabled: false,
-		publicHref: '/people/student-enrolment',
+		pages: [
+			{
+				name: 'Home Page — Hero Slider',
+				section: 'Home',
+				editHref: '/admin/pages/home-slider',
+				publicHref: '/',
+			},
+		],
 	},
 ];
+
+let totalPages = 1;
+
+for (const nav of navigationItems) {
+	if (nav.children && nav.children.length > 0) {
+		const groupPages: PageEntry[] = nav.children.map((child) => {
+			const slug = SLUG_OVERRIDES[child.href] || child.href.replace(/^\//, '').replace(/\//g, '-');
+			totalPages++;
+			return {
+				name: child.label,
+				section: nav.label,
+				editHref: `/admin/pages/edit/${slug}`,
+				publicHref: child.href,
+			};
+		});
+		groups.push({ section: nav.label, pages: groupPages });
+	}
+}
 ---
 
 <AdminLayout title="Manage Website Pages" activeNav="pages">
@@ -105,45 +76,70 @@ const pages: PageEntry[] = [
 					Website Pages &amp; Content
 				</h2>
 				<p class="text-sm text-white/70 mt-1">
-					Select an enabled page below to manage its live content. Additional pages will be unlocked phase by phase.
+					Grouped by navbar section ({groups.length} sections, {totalPages} pages). Expand any section or search below.
 				</p>
 			</div>
 			<span class="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-semibold bg-brand-orange/20 text-brand-orange border border-brand-orange/30 shrink-0">
-				3 Pages Active
+				{totalPages} Pages Active
 			</span>
 		</div>
 
-		<div class="bg-white rounded-3xl border border-warm-sand shadow-sm overflow-hidden">
-			<div class="overflow-x-auto">
-				<table class="w-full text-left border-collapse">
-					<thead>
-						<tr class="bg-warm-ivory/70 border-b border-warm-sand text-xs font-semibold uppercase tracking-wider text-muted-text">
-							<th class="py-3.5 px-6">Page</th>
-							<th class="py-3.5 px-4">Section</th>
-							<th class="py-3.5 px-4">Status</th>
-							<th class="py-3.5 px-6 text-right">Action</th>
-						</tr>
-					</thead>
-					<tbody class="divide-y divide-warm-sand/70 text-sm">
-						{pages.map((page) => (
-							<tr class={page.enabled ? 'hover:bg-warm-ivory/40 transition-colors' : 'opacity-60 bg-warm-ivory/20'}>
-								<td class="py-4 px-6">
-									<p class="font-semibold text-charcoal">{page.name}</p>
-									<p class="text-xs text-muted-text mt-0.5">{page.description}</p>
-								</td>
-								<td class="py-4 px-4 text-muted-text whitespace-nowrap">{page.section}</td>
-								<td class="py-4 px-4 whitespace-nowrap">
-									{page.enabled ? (
-										<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-700">
-											Enabled
-										</span>
-									) : (
-										<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-warm-sand text-muted-text">
-											Coming Soon
-										</span>
-									)}
-								</td>
-								<td class="py-4 px-6 text-right whitespace-nowrap space-x-2">
+		<!-- Quick Search + Expand/Collapse Controls -->
+		<div class="bg-white rounded-2xl border border-warm-sand p-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 shadow-xs">
+			<div class="relative flex-1">
+				<input
+					id="pages-search-input"
+					type="search"
+					placeholder="Search any page (e.g., RTI, Syllabus, Physics, NAAC)..."
+					class="w-full pl-4 pr-4 py-2.5 rounded-xl bg-warm-ivory/60 border border-warm-sand focus:border-brand-orange focus:bg-white focus:outline-none text-sm text-charcoal"
+				/>
+			</div>
+			<div class="flex items-center gap-2 shrink-0">
+				<button
+					type="button"
+					id="expand-all-btn"
+					class="px-3.5 py-2 rounded-xl border border-warm-sand text-xs font-semibold text-charcoal hover:border-brand-orange hover:text-brand-orange transition-colors cursor-pointer"
+				>
+					Expand All
+				</button>
+				<button
+					type="button"
+					id="collapse-all-btn"
+					class="px-3.5 py-2 rounded-xl border border-warm-sand text-xs font-semibold text-charcoal hover:border-brand-orange hover:text-brand-orange transition-colors cursor-pointer"
+				>
+					Collapse All
+				</button>
+			</div>
+		</div>
+
+		<!-- Grouped Accordion Sections -->
+		<div id="pages-groups-container" class="space-y-3">
+			{groups.map((group) => (
+				<details class="page-group-details bg-white rounded-2xl border border-warm-sand shadow-xs overflow-hidden group">
+					<summary class="px-6 py-4 flex items-center justify-between gap-4 cursor-pointer list-none hover:bg-warm-ivory/40 transition-colors">
+						<div class="flex items-center gap-3">
+							<span class="w-2 h-2 rounded-full bg-brand-orange shrink-0"></span>
+							<span class="font-display text-lg font-bold text-charcoal">{group.section}</span>
+							<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-warm-ivory text-muted-text border border-warm-sand">
+								{group.pages.length} {group.pages.length === 1 ? 'page' : 'pages'}
+							</span>
+						</div>
+						<span class="text-xs font-semibold text-brand-orange group-open:rotate-180 transition-transform">
+							▼
+						</span>
+					</summary>
+
+					<div class="border-t border-warm-sand divide-y divide-warm-sand/70">
+						{group.pages.map((page) => (
+							<div
+								class="page-row px-6 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-warm-ivory/30 transition-colors"
+								data-search={`${page.name} ${page.section} ${page.publicHref}`.toLowerCase()}
+							>
+								<div>
+									<p class="font-semibold text-sm text-charcoal">{page.name}</p>
+									<p class="text-xs text-muted-text">{page.publicHref}</p>
+								</div>
+								<div class="flex items-center gap-2 shrink-0">
 									<a
 										href={page.publicHref}
 										target="_blank"
@@ -152,24 +148,55 @@ const pages: PageEntry[] = [
 									>
 										View
 									</a>
-									{page.enabled && page.editHref ? (
-										<a
-											href={page.editHref}
-											class="inline-flex items-center px-3.5 py-1.5 rounded-xl bg-brand-orange hover:bg-[#e07222] text-white text-xs font-semibold transition-colors"
-										>
-											Manage Content
-										</a>
-									) : (
-										<span class="inline-flex items-center px-3.5 py-1.5 rounded-xl bg-warm-sand/60 text-muted-text text-xs font-semibold cursor-not-allowed">
-											Locked
-										</span>
-									)}
-								</td>
-							</tr>
+									<a
+										href={page.editHref}
+										class="inline-flex items-center px-3.5 py-1.5 rounded-xl bg-brand-orange hover:bg-[#e07222] text-white text-xs font-semibold transition-colors"
+									>
+										Manage Content
+									</a>
+								</div>
+							</div>
 						))}
-					</tbody>
-				</table>
-			</div>
+					</div>
+				</details>
+			))}
 		</div>
 	</div>
 </AdminLayout>
+
+<script is:inline>
+	(function () {
+		const searchInput = document.getElementById('pages-search-input');
+		const expandAllBtn = document.getElementById('expand-all-btn');
+		const collapseAllBtn = document.getElementById('collapse-all-btn');
+		const groups = document.querySelectorAll('.page-group-details');
+
+		expandAllBtn?.addEventListener('click', () => {
+			groups.forEach((g) => (g.open = true));
+		});
+
+		collapseAllBtn?.addEventListener('click', () => {
+			groups.forEach((g) => (g.open = false));
+		});
+
+		searchInput?.addEventListener('input', () => {
+			const q = searchInput.value.trim().toLowerCase();
+			groups.forEach((group) => {
+				const rows = group.querySelectorAll('.page-row');
+				let visibleCount = 0;
+				rows.forEach((row) => {
+					const text = row.getAttribute('data-search') || '';
+					const match = !q || text.includes(q);
+					row.classList.toggle('hidden', !match);
+					if (match) visibleCount++;
+				});
+				group.classList.toggle('hidden', visibleCount === 0);
+				if (q && visibleCount > 0) {
+					group.open = true;
+				} else if (!q) {
+					group.open = false;
+				}
+			});
+		});
+	})();
+</script>

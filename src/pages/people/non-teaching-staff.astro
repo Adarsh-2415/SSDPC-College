@@ -2,6 +2,9 @@
 import { ArrowLeft, ArrowRight, Search, Users } from '@lucide/astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/ui/PageHeader.astro';
+import { getCustomPageContentHtml } from '../../lib/pageContent';
+
+const customHtml = await getCustomPageContentHtml('non-teaching-staff', Astro.cookies, Astro.url);
 
 interface StaffMember {
 	sno: number;
@@ -77,6 +80,15 @@ const getInitials = (name: string) => {
 		]}
 	/>
 
+	{customHtml ? (
+		<section class="py-12 sm:py-16 bg-warm-ivory flex-1">
+			<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+				<div class="bg-white rounded-3xl border border-warm-sand shadow-sm p-6 sm:p-10">
+					<div class="prose max-w-none text-charcoal leading-relaxed space-y-4" set:html={customHtml} />
+				</div>
+			</div>
+		</section>
+	) : (
 	<main class="flex-1 w-full py-12 sm:py-16">
 		<div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-10">
 			<!-- Filter Tabs & Search Bar -->
@@ -212,6 +224,7 @@ const getInitials = (name: string) => {
 			</nav>
 		</div>
 	</main>
+	)}
 </BaseLayout>
 
 <script>

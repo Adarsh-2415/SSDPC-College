@@ -1,4 +1,4 @@
----
+﻿---
 import {
 	BookOpen,
 	ChevronLeft,
@@ -11,6 +11,7 @@ import {
 	Users
 } from '@lucide/astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import DynamicPageBlocks from '../../components/ui/DynamicPageBlocks.astro';
 import PageHeader from '../../components/ui/PageHeader.astro';
 
 const campusSlides = [
@@ -58,6 +59,7 @@ const glanceFacts = [
 	{ label: 'Affiliation', value: 'H.N.B. Garhwal Central University, Srinagar' },
 	{ label: 'Campus', value: 'Roorkee, Haridwar (Uttarakhand)' }
 ];
+const hasDynamic = await hasDynamicPageContent('about-college', Astro.cookies, Astro.url);
 ---
 
 <BaseLayout
@@ -66,12 +68,15 @@ const glanceFacts = [
 >
 	<PageHeader
 		title="About College"
-		eyebrow="Established 1966 • Roorkee, Uttarakhand"
-		subtitle="Sri Sanatan Dharm Prakash Chand Kanya Snatkottar Mahavidhyalaya — Empowering women through higher education in the City of Learning."
+		eyebrow="Established 1966 â€¢ Roorkee, Uttarakhand"
+		subtitle="Sri Sanatan Dharm Prakash Chand Kanya Snatkottar Mahavidhyalaya â€” Empowering women through higher education in the City of Learning."
 		breadcrumbs={[{ label: 'About Us', href: '/about/college' }, { label: 'About College' }]}
 	/>
-
-	<main class="flex-1 w-full py-12 sm:py-16">
+	{hasDynamic ? (
+		<DynamicPageBlocks slug="about-college" />
+	) : (
+		<>
+<main class="flex-1 w-full py-12 sm:py-16">
 		<div class="max-w-7xl mx-auto px-4 sm:px-6">
 			<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
 				<!-- LEFT COLUMN: Main Editorial Chronicle (8 Cols) -->
@@ -185,7 +190,7 @@ const glanceFacts = [
 						<div class="rounded-xl bg-warm-ivory/60 border border-warm-sand p-5 space-y-3">
 							<div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-charcoal">
 								<BookOpen class="w-4 h-4 text-brand-orange" />
-								<span>Founding Faculty of Arts — Seven Core Subjects</span>
+								<span>Founding Faculty of Arts â€” Seven Core Subjects</span>
 							</div>
 							<div class="flex flex-wrap gap-2">
 								{
@@ -367,6 +372,8 @@ const glanceFacts = [
 			</nav>
 		</div>
 	</main>
+		</>
+	)}
 </BaseLayout>
 
 <script>
@@ -527,3 +534,6 @@ const glanceFacts = [
 		}
 	}
 </script>
+
+
+

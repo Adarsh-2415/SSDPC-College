@@ -1,4 +1,4 @@
----
+﻿---
 import {
 	ArrowLeft,
 	ArrowRight,
@@ -12,6 +12,7 @@ import {
 	Users
 } from '@lucide/astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import DynamicPageBlocks from '../../components/ui/DynamicPageBlocks.astro';
 import PageHeader from '../../components/ui/PageHeader.astro';
 
 const officeBearers = ['Treasurer', 'Secretary', 'Deputy Secretary'];
@@ -89,7 +90,7 @@ const functionalWings = [
 >
 	<PageHeader
 		title="College Organogram"
-		eyebrow="Administration • Governance Structure"
+		eyebrow="Administration â€¢ Governance Structure"
 		subtitle="Sri Sanatan Dharm Prakash Chand Kanya Snatkottar Mahavidyalaya, Roorkee (Haridwar, Uttarakhand)"
 		breadcrumbs={[
 			{ label: 'Administration', href: '/administration/vision-mission' },
@@ -266,6 +267,7 @@ const functionalWings = [
 			</nav>
 		</div>
 	</main>
+	<DynamicPageBlocks slug="organogram" />
 </BaseLayout>
 
 <script>
@@ -340,3 +342,4 @@ const functionalWings = [
 		}
 	}
 </script>
+

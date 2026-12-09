@@ -1,5 +1,6 @@
----
+﻿---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import DynamicPageBlocks from '../../components/ui/DynamicPageBlocks.astro';
 import PageHeader from '../../components/ui/PageHeader.astro';
 import FacultyDirectory from '../../components/sections/FacultyDirectory.astro';
 import { graduateArtsFacultyList, graduateScienceFacultyList } from '../../data/faculty';
@@ -11,7 +12,7 @@ import { graduateArtsFacultyList, graduateScienceFacultyList } from '../../data/
 >
 	<PageHeader
 		title="Faculty List (Graduate Course)"
-		eyebrow="People • Faculty List 2022–23"
+		eyebrow="People â€¢ Faculty List 2022â€“23"
 		subtitle="Dedicated teaching faculty across Arts Faculty and Science Faculty (S.F.S.)."
 		breadcrumbs={[
 			{ label: 'People', href: '/people/faculty-post-graduate-sfs' },
@@ -36,4 +37,6 @@ import { graduateArtsFacultyList, graduateScienceFacultyList } from '../../data/
 		prevLink={{ label: 'Back to Faculty, Post Graduate (S.F.S.)', href: '/people/faculty-post-graduate-sfs' }}
 		nextLink={{ label: 'Next: Non Teaching Staff', href: '/people/non-teaching-staff' }}
 	/>
+	<DynamicPageBlocks slug="faculty-graduate" />
 </BaseLayout>
+

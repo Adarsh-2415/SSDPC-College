@@ -1,5 +1,6 @@
----
+﻿---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import DynamicPageBlocks from '../../components/ui/DynamicPageBlocks.astro';
 import PageHeader from '../../components/ui/PageHeader.astro';
 
 const baCourses = [
@@ -26,11 +27,12 @@ const bscBiologyGroup = [
   { sno: 1, subject: 'Botany, Zoology, Chemistry', seats: 60 },
   { sno: 2, subject: 'Botany, Zoology, Micro Biology', seats: 30 },
 ];
+const hasDynamic = await hasDynamicPageContent('courses-offered', Astro.cookies, Astro.url);
 ---
 
 <BaseLayout
   title="Courses Offered"
-  description="Academic programmes, subject combinations, and sanctioned seat intake at S.S.D.P.C. Girls P.G. College, Roorkee — B.A., M.A. (SFS), and B.Sc. (SFS)."
+  description="Academic programmes, subject combinations, and sanctioned seat intake at S.S.D.P.C. Girls P.G. College, Roorkee â€” B.A., M.A. (SFS), and B.Sc. (SFS)."
 >
   <PageHeader
     title="Courses Offered"
@@ -41,8 +43,11 @@ const bscBiologyGroup = [
       { label: 'Courses Offered' },
     ]}
   />
-
-  <section class="py-14 md:py-20 bg-warm-ivory">
+	{hasDynamic ? (
+		<DynamicPageBlocks slug="courses-offered" />
+	) : (
+		<>
+<section class="py-14 md:py-20 bg-warm-ivory">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
 
       <!-- B.A. (3 Years Course) -->
@@ -92,7 +97,7 @@ const bscBiologyGroup = [
         <div class="bg-charcoal px-6 sm:px-8 py-6 flex flex-wrap items-center justify-between gap-4">
           <div>
             <span class="text-xs font-semibold uppercase tracking-[0.18em] text-brand-orange block mb-1">
-              Postgraduate Programme · Self Finance Scheme
+              Postgraduate Programme Â· Self Finance Scheme
             </span>
             <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">
               M.A (2 Years Semester Course)
@@ -134,7 +139,7 @@ const bscBiologyGroup = [
         <div class="bg-charcoal px-6 sm:px-8 py-6 flex flex-wrap items-center justify-between gap-4">
           <div>
             <span class="text-xs font-semibold uppercase tracking-[0.18em] text-brand-orange block mb-1">
-              Undergraduate Science · Self Finance Scheme
+              Undergraduate Science Â· Self Finance Scheme
             </span>
             <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">
               B.Sc. (3 Years Course)
@@ -214,6 +219,8 @@ const bscBiologyGroup = [
 
     </div>
   </section>
+		</>
+	)}
 </BaseLayout>
 
 <script>
@@ -239,3 +246,6 @@ const bscBiologyGroup = [
     });
   }
 </script>
+
+
+

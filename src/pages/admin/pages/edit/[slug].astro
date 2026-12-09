@@ -3,26 +3,50 @@ import type { RowDataPacket } from 'mysql2/promise';
 import AdminLayout from '../../../../layouts/AdminLayout.astro';
 import RichContentEditor from '../../../../components/admin/RichContentEditor.astro';
 import { ensureDatabaseSchema, getDbPool, isDatabaseConfigured } from '../../../../lib/db';
+import { getDefaultPageBlocksHtml } from '../../../../lib/defaultPageBlocks';
+import { navigationItems } from '../../../../data/navigation';
 
 const { slug } = Astro.params;
 const cleanSlug = (slug || '').toLowerCase();
 
-const PAGE_DEFAULTS: Record<string, { title: string; eyebrow: string; subtitle: string; publicHref: string }> = {
-	'naac-iqac': {
-		title: 'NAAC | IQAC',
-		eyebrow: 'Quality Assurance',
-		subtitle: 'Internal Quality Assurance Cell (IQAC) & NAAC accreditation details.',
-		publicHref: '/naac-iqac/overview',
-	},
-	ssr: {
-		title: 'Self Study Report (SSR)',
-		eyebrow: 'NAAC | IQAC',
-		subtitle: 'Institutional Self Study Report (SSR) documents, metrics, and enclosures.',
-		publicHref: '/naac-iqac/ssr-links',
-	},
+const SLUG_OVERRIDES: Record<string, string> = {
+	'/about/college': 'about-college',
+	'/about/president-message': 'president-message',
+	'/about/principal-message': 'principal-message',
+	'/naac-iqac/overview': 'naac-iqac',
+	'/naac-iqac/ssr-links': 'ssr',
+	'/administration/vision-mission': 'vision-mission',
+	'/administration/organogram': 'organogram',
+	'/administration/management-committee': 'management-committee',
+	'/administration/college-committee': 'college-committee',
+	'/academics/courses-offered': 'courses-offered',
+	'/academics/academic-calendar': 'academic-calendar',
+	'/people/faculty-graduate': 'faculty-graduate',
+	'/people/faculty-post-graduate-sfs': 'faculty-post-graduate-sfs',
+	'/people/non-teaching-staff': 'non-teaching-staff',
+	'/people/student-enrolment': 'student-enrolment',
 };
 
-const defaults = PAGE_DEFAULTS[cleanSlug];
+let defaults: { title: string; eyebrow: string; subtitle: string; publicHref: string } | undefined;
+
+for (const nav of navigationItems) {
+	if (nav.children) {
+		for (const child of nav.children) {
+			const s = SLUG_OVERRIDES[child.href] || child.href.replace(/^\//, '').replace(/\//g, '-');
+			if (s === cleanSlug) {
+				defaults = {
+					title: child.label,
+					eyebrow: nav.label,
+					subtitle: `Official information and updates for ${child.label}.`,
+					publicHref: child.href,
+				};
+				break;
+			}
+		}
+	}
+	if (defaults) break;
+}
+
 if (!defaults) {
 	return Astro.redirect('/admin/pages', 302);
 }
@@ -49,6 +73,10 @@ if (isDatabaseConfigured()) {
 			status = rows[0].status === 'published' ? 'published' : 'draft';
 		}
 	} catch {}
+}
+
+if (!draftHtml) {
+	draftHtml = getDefaultPageBlocksHtml(cleanSlug);
 }
 ---
 

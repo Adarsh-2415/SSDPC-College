@@ -1,0 +1,41 @@
+---
+import type { RowDataPacket } from 'mysql2/promise';
+import { ensureDatabaseSchema, getDbPool, isDatabaseConfigured } from '../../lib/db';
+import { sanitizeRichHtml } from '../../lib/sanitize';
+import { SESSION_COOKIE_NAME, verifySessionToken } from '../../lib/auth';
+
+interface Props {
+	slug: string;
+}
+
+const { slug } = Astro.props;
+const adminSession = verifySessionToken(Astro.cookies.get(SESSION_COOKIE_NAME)?.value);
+const isPreview = Astro.url.searchParams.get('preview') === '1' && Boolean(adminSession);
+
+let contentHtml = '';
+
+if (isDatabaseConfigured()) {
+	try {
+		await ensureDatabaseSchema();
+		const db = getDbPool();
+		const [rows] = await db.execute<RowDataPacket[]>(
+			'SELECT draft_html AS draftHtml, content_html AS contentHtml FROM page_contents WHERE slug = ? LIMIT 1',
+			[slug]
+		);
+		if (rows[0]) {
+			const raw = isPreview ? (rows[0].draftHtml || rows[0].contentHtml || '') : (rows[0].contentHtml || '');
+			contentHtml = sanitizeRichHtml(String(raw));
+		}
+	} catch {}
+}
+---
+
+{contentHtml && (
+	<section class="py-10 bg-warm-ivory">
+		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+			<div class="bg-white rounded-3xl border border-warm-sand shadow-sm p-6 sm:p-10">
+				<div class="prose max-w-none text-charcoal leading-relaxed space-y-4" set:html={contentHtml} />
+			</div>
+		</div>
+	</section>
+)}

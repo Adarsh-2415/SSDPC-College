@@ -1,4 +1,4 @@
----
+﻿---
 import {
 	ArrowLeft,
 	ArrowRight,
@@ -9,9 +9,11 @@ import {
 	ZoomOut
 } from '@lucide/astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import DynamicPageBlocks from '../../components/ui/DynamicPageBlocks.astro';
 import PageHeader from '../../components/ui/PageHeader.astro';
 
 const imageUrl = '/College%20Level%20Committee.jpeg';
+const hasDynamic = await hasDynamicPageContent('college-committee', Astro.cookies, Astro.url);
 ---
 
 <BaseLayout
@@ -20,15 +22,18 @@ const imageUrl = '/College%20Level%20Committee.jpeg';
 >
 	<PageHeader
 		title="College Level Committee"
-		eyebrow="Administration • Institutional Committees"
-		subtitle="Official College Level Committee roster — zoom, inspect, open in a new tab, or download below."
+		eyebrow="Administration â€¢ Institutional Committees"
+		subtitle="Official College Level Committee roster â€” zoom, inspect, open in a new tab, or download below."
 		breadcrumbs={[
 			{ label: 'Administration', href: '/administration/vision-mission' },
 			{ label: 'College Level Committee' }
 		]}
 	/>
-
-	<main class="flex-1 w-full py-12 sm:py-16">
+	{hasDynamic ? (
+		<DynamicPageBlocks slug="college-committee" />
+	) : (
+		<>
+<main class="flex-1 w-full py-12 sm:py-16">
 		<div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
 			<!-- Interactive Document Viewer Card -->
 			<section class="bg-pure-white border border-warm-sand rounded-2xl shadow-sm overflow-hidden">
@@ -96,7 +101,7 @@ const imageUrl = '/College%20Level%20Committee.jpeg';
 					<div class="inline-block transition-transform duration-200 origin-top" id="committee-image-wrapper">
 						<img
 							src={imageUrl}
-							alt="College Level Committee — S.S.D.P.C. Girls P.G. College, Roorkee"
+							alt="College Level Committee â€” S.S.D.P.C. Girls P.G. College, Roorkee"
 							class="max-w-full h-auto rounded-xl border border-warm-sand shadow-md bg-pure-white"
 						/>
 					</div>
@@ -126,6 +131,8 @@ const imageUrl = '/College%20Level%20Committee.jpeg';
 			</nav>
 		</div>
 	</main>
+		</>
+	)}
 </BaseLayout>
 
 <script>
@@ -164,3 +171,6 @@ const imageUrl = '/College%20Level%20Committee.jpeg';
 		applyZoom();
 	});
 </script>
+
+
+

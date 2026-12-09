@@ -1,5 +1,6 @@
----
+﻿---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import DynamicPageBlocks from '../../components/ui/DynamicPageBlocks.astro';
 import PageHeader from '../../components/ui/PageHeader.astro';
 import FacultyDirectory from '../../components/sections/FacultyDirectory.astro';
 import { pgFacultyList } from '../../data/faculty';
@@ -11,7 +12,7 @@ import { pgFacultyList } from '../../data/faculty';
 >
 	<PageHeader
 		title="Faculty, Post Graduate (S.F.S.)"
-		eyebrow="People • Academic Faculty"
+		eyebrow="People â€¢ Academic Faculty"
 		subtitle="Postgraduate faculty members in Drawing & Painting and Political Science (Self Financing Scheme)."
 		breadcrumbs={[
 			{ label: 'People', href: '/people/faculty-post-graduate-sfs' },
@@ -30,4 +31,6 @@ import { pgFacultyList } from '../../data/faculty';
 		prevLink={{ label: 'Back to Home', href: '/' }}
 		nextLink={{ label: 'Next: Faculty List (Graduate Course)', href: '/people/faculty-graduate' }}
 	/>
+	<DynamicPageBlocks slug="faculty-post-graduate-sfs" />
 </BaseLayout>
+

@@ -1,6 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/ui/PageHeader.astro';
+import { getCustomPageContentHtml } from '../../lib/pageContent';
+
+const customHtml = await getCustomPageContentHtml('academic-calendar', Astro.cookies, Astro.url);
 
 const calendars = [
   {
@@ -36,6 +39,15 @@ const calendars = [
     ]}
   />
 
+  {customHtml ? (
+    <section class="py-14 md:py-20 bg-warm-ivory">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white rounded-3xl border border-warm-sand shadow-sm p-6 sm:p-10">
+          <div class="prose max-w-none text-charcoal leading-relaxed space-y-4" set:html={customHtml} />
+        </div>
+      </div>
+    </section>
+  ) : (
   <section class="py-14 md:py-20 bg-warm-ivory">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
       {calendars.map((cal, index) => (
@@ -220,6 +232,7 @@ const calendars = [
       ))}
     </div>
   </section>
+  )}
 </BaseLayout>
 
 <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>

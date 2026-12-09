@@ -1,4 +1,4 @@
----
+﻿---
 import {
 	ArrowLeft,
 	ArrowRight,
@@ -11,6 +11,7 @@ import {
 	Users
 } from '@lucide/astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import DynamicPageBlocks from '../../components/ui/DynamicPageBlocks.astro';
 import PageHeader from '../../components/ui/PageHeader.astro';
 
 const visionStatement =
@@ -56,7 +57,7 @@ const missionPoints = [
 >
 	<PageHeader
 		title="Vision & Mission"
-		eyebrow="Administration • Guiding Principles"
+		eyebrow="Administration â€¢ Guiding Principles"
 		subtitle="Our institutional commitment to moral values, leadership, and holistic women's education."
 		breadcrumbs={[
 			{ label: 'Administration', href: '/administration/vision-mission' },
@@ -163,6 +164,7 @@ const missionPoints = [
 			</nav>
 		</div>
 	</main>
+	<DynamicPageBlocks slug="vision-mission" />
 </BaseLayout>
 
 <script>
@@ -194,3 +196,4 @@ const missionPoints = [
 		}
 	}
 </script>
+
