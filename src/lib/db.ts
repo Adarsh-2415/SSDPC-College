@@ -99,6 +99,17 @@ export async function ensureDatabaseSchema(): Promise<void> {
 		await db.execute("ALTER TABLE page_contents ADD COLUMN status ENUM('draft', 'published') NOT NULL DEFAULT 'draft'");
 	} catch {}
 
+	await db.execute(`
+		CREATE TABLE IF NOT EXISTS uploaded_files (
+			id INT AUTO_INCREMENT PRIMARY KEY,
+			filename VARCHAR(255) NOT NULL,
+			mime_type VARCHAR(120) NOT NULL,
+			size_bytes INT NOT NULL,
+			data LONGBLOB NOT NULL,
+			created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+		) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+	`);
+
 	// Bootstrap initial admin account only if `admins` table is empty
 	const [rows] = await db.execute<RowDataPacket[]>('SELECT COUNT(*) AS cnt FROM admins');
 	const count = Number(rows[0]?.cnt ?? 0);
